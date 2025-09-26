@@ -112,7 +112,7 @@
     <div class="article-entry" itemprop="articleBody">
        
   <h1 id="计算机网络-笔记"><a href="#计算机网络-笔记" class="headerlink" title="计算机网络-笔记"></a>计算机网络-笔记</h1><p>计科210X 甘晴void 202108010XXX</p>
-
+<img src="/2024/01/16/Note-CN/note-cn.png" class="" title="计算机网络笔记">
 
 <h2 id="期中复习"><a href="#期中复习" class="headerlink" title="期中复习"></a>期中复习</h2><p>【注明】这一部分是A橙学长划的重点</p>
 <p>第一章：分组交换和电路交换的比较</p>
@@ -413,7 +413,7 @@ CDN通常集群部署。每个集群只保留一些视频，当用户请求视�
 </ul>
 <p>TCP Tahoe（丢包全部按超时处理，进入慢启动）</p>
 <p>TCP Reno(含快速恢复)</p>
-
+<img src="/2024/01/16/Note-CN/cn-2.png" class="" title="图片来自中科大郑烇老师的PPT">
 
 
 <p>早期的TCP版本Tahoe没有快恢复机制，无论是收到冗余ACK还是丢包，都直接将cwnd设置为1。TCP的较新版本TCP Reno 则加入了快恢复机制。现在已有Reno的许多变种，例如Vegas，该算法在分组发生丢失之前检查源与目的地之间的拥塞，当检测出快要发生的分组丢失时(通过RTT的变化)，线性降低发送速率。</p>
@@ -434,10 +434,10 @@ CDN通常集群部署。每个集群只保留一些视频，当用户请求视�
 <p>7.4 明确拥塞通告</p>
 <p>拥塞控制的另一类是网络明确向TCP双方发送拥塞信号，这种形式的网络辅助拥塞控制称为明确网络拥塞控制通告ECN。这种形式下，路由器使用一种ECNbit指示该路由器正在经历拥塞，并将该标记携带在IP数据报中，发送给目的主机，再由目的主机告知源主机，实现拥塞控制。</p>
 <p>总结</p>
+<img src="/2024/01/16/Note-CN/cn-3.png" class="" title="图片来自中科大郑烇老师的PPT">
 
 
-
-
+<img src="/2024/01/16/Note-CN/cn-4.png" class="" title="图片来自中科大郑烇老师的PPT">
 
 
 
@@ -958,19 +958,19 @@ CDN通常集群部署。每个集群只保留一些视频，当用户请求视�
    
   <nav class="article-nav">
     
-      <a href="/2024/04/27/Note-DBS/" class="article-nav-link">
+      <a href="/2024/01/16/Note-AI/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            Note-DBS
+            Note-AI
           
         </div>
       </a>
     
     
-      <a href="/2024/01/16/Note-AI/" class="article-nav-link">
+      <a href="/2023/08/25/HEXO%E8%87%AA%E5%BB%BA%E7%BD%91%E7%AB%99/" class="article-nav-link">
         <strong class="article-nav-caption">下一篇</strong>
-        <div class="article-nav-title">Note-AI</div>
+        <div class="article-nav-title">基于Hexo自建一个github托管的静态网页</div>
       </a>
     
   </nav>
