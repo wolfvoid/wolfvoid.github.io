@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/folio-assets/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Wolf 的个人主页，摄影、文字与开源项目。"><title>Note-platform · Wolf’s void</title><link rel="icon" href="/folio/icon.svg"><link rel="stylesheet" href="/folio/site.css"><link rel="stylesheet" href="/folio-assets/index.DeqlCY30.css"></head> <body class="portfolio inside-page"> <a class="skip" href="#main">
+跳到正文
+</a> <header class="mast wrap"> <a href="/" class="brand" aria-label="Wolf's void 首页"> <i aria-hidden="true">W</i> Wolf's void
+</a> <time class="mast-time" aria-label="本地时间"></time> </header> <main id="main" class="wrap"> <div class="inside-grid"> <aside class="dock"> <nav class="platform-links" aria-label="我的平台" data-astro-cid-srafodzh> <a href="https://www.xiaohongshu.com/user/profile/649a5fe20000000010036f31" data-brand="xiaohongshu" title="在小红书看摄影" aria-label="在小红书看摄影" data-astro-cid-srafodzh> <img src="/folio/marks/xiaohongshu.svg" alt="小红书" data-astro-cid-srafodzh> </a><a href="https://blog.csdn.net/qq_39480177" data-brand="csdn" title="在 CSDN 读博客" aria-label="在 CSDN 读博客" data-astro-cid-srafodzh> <img src="/folio/marks/csdn.svg" alt="CSDN" data-astro-cid-srafodzh> </a><a href="https://github.com/wolfvoid" data-brand="github" title="在 GitHub 看项目" aria-label="在 GitHub 看项目" data-astro-cid-srafodzh> <img src="/folio/marks/github.svg" alt="GitHub" data-astro-cid-srafodzh> </a><a href="https://space.bilibili.com/364744389" data-brand="bilibili" title="在 B 站看生活动态" aria-label="在 B 站看生活动态" data-astro-cid-srafodzh> <img src="/folio/marks/bilibili.svg" alt="哔哩哔哩" data-astro-cid-srafodzh> </a> </nav>  <nav class="local-links" aria-label="站内导航"> <a href="/">首页</a><a href="/journal/">手记</a><a href="/friends/">友链</a><a href="/guestbook/">私信</a> </nav> </aside> <div class="inside-content">  <div class="article-layout with-toc"> <article-outline class="article-toc"> <nav aria-label="文章目录"> <strong>目录</strong> <div class="toc-links"> <a href="#section-服务器" style="--indent:1">服务器</a><a href="#section-1-安装vm-virtualbox" style="--indent:0">1.安装VM VirtualBox</a><a href="#section-2-安装ubuntu" style="--indent:0">2.安装Ubuntu</a><a href="#section-3-关于共享文件夹的处理" style="--indent:0">3.关于共享文件夹的处理：</a><a href="#section-docker" style="--indent:1">Docker</a><a href="#section-安装出现问题" style="--indent:2">安装出现问题</a><a href="#section-docker启动停止" style="--indent:2">docker启动停止</a><a href="#section-常用的创建参数" style="--indent:2">常用的创建参数</a><a href="#section-huggingface" style="--indent:1">HuggingFace</a><a href="#section-git" style="--indent:1">Git</a><a href="#section-virtualbox" style="--indent:1">VirtualBox</a><a href="#section-python" style="--indent:1">Python</a><a href="#section-1-anaconda使用" style="--indent:2">1 anaconda使用</a><a href="#section-2-python自动化-pyautogui" style="--indent:2">2 python自动化：pyautogui</a><a href="#section-3-pytorch使用" style="--indent:2">★3 pytorch使用</a><a href="#section-4-lightning的使用" style="--indent:2">★4 lightning的使用</a><a href="#section-安装cuda" style="--indent:2">安装cuda</a> </div> </nav> </article-outline> <article class="reading"> <a class="back" href="/journal/">← 全部手记</a> <div class="kicker muted">2024-11-04 / 随笔</div> <h1>Note-platform</h1> <div class="body"><p>直接finetune存在问题，</p>
+<p>数据集构建，</p>
+<p>3docker</p>
+<pre><code>&amp;&amp; export USE_MODELSCOPE_HUB=1
+
+export CUDA_VISIBLE_DEVICES=1 &amp;&amp; llamafactory-cli webui
+http://10.8.21.6:7899/
+</code></pre>
+<p>docker系统中换源</p>
+<pre><code>/etc/apt/sources.list
+http://archive.ubuntu.com/ubuntu/
+https://mirrors.aliyun.com/ubuntu
+pip install oss2 addict
+</code></pre>
+<h2 id="section-服务器">服务器</h2>
+<p>常用命令</p>
+<pre><code>cp 或 cp -r			#复制文件
+mv 旧文件名 新文件名	#重命名文件
+df -h				#查看空间使用情况
+du -sh /path/to/folder	#查看文件夹大小
+tar -xzvf filename.tar.gz	#解压
+grep 
+pip install llamafactory[metrics]==0.7.1 -i https://pypi.mirrors.ustc.edu.cn/simple/ --trusted-host=pypi.mirrors.ustc.edu.cn
+
+# screen
+screen -ls          列出当前所有的session
+screen -S session   创建一个名为 session的会话
+Ctrl+a d            退出当前 screen
+screen -r session   进入窗口 session的会话
+exit                退出并关闭会话,并删除session
+screen -S 12345 -X quit
+</code></pre>
+<p>服务器性能</p>
+<pre><code>nvidia-smi --list-gpus	#查看GPU
+watch -n 1 nvidia-smi	#实时显示，每1s切换
+</code></pre>
+<p>出现“连接服务器 未能下载vscode服务器 server returned 404”问题</p>
+<p><a href="https://zhuanlan.zhihu.com/p/671718415?utm_id=0&amp;wd=&amp;eqid=87e5498b004a9ff700000002658426b6">https://zhuanlan.zhihu.com/p/671718415?utm_id=0&amp;wd=&amp;eqid=87e5498b004a9ff700000002658426b6</a></p>
+<p>pip暂时换源</p>
+<pre><code>pip install -i https://pypi.tuna.tsinghua.edu.cn/simple xxx
+</code></pre>
+<p>SSH端口转发</p>
+<p>场景：</p>
+<p>服务器（只有ip和user，使用ssh连接）上的docker中，运行tensorboard。</p>
+<p>希望能在本地访问该tensorboard网站</p>
+<p>操作：</p>
+<p>服务器端：</p>
+<ul>
+<li>保证docker端口映射穿透（docker的端口被映射到宿主机的端口上）</li>
+<li>运行docker中的tensorboard（注意一定要以–bind_all打开，否则即使是在服务器本地也无法访问tensorboard）</li>
+</ul>
+<pre><code>tensorboard --logdir ./ckpt/DangkaTemple/DangkaTemple_date/lightning_logs/version_5 --port 6007 --bind_all
+</code></pre>
+<p>本地：</p>
+<p>使用shell搭建SSH穿透，如下：</p>
+<pre><code># 格式
+ssh -L local_port:remote_host:remote_port username@ssh_server
+
+# 我的
+ssh -L 6007:127.0.0.1:6007 root@192.168.242.193 -p 22
+</code></pre>
+<p>本地打开</p>
+<pre><code>http://127.0.0.1:6007
+</code></pre>
+<p>错误解决</p>
+<p>【报错】tensorboard</p>
+<p>使用tensorboard时，不显示图像，报错TypeError: MessageToJson() got an unexpected keyword argument ‘including_default_value_fields’</p>
+<p>版本太高了，降版本</p>
+<pre><code>pip uninstall tensorboard
+pip install -i https://pypi.tuna.tsinghua.edu.cn/simple tensorboard==2.12.0
+</code></pre>
+<p>▲14.04安装共享文件夹</p>
+<h1 id="section-1-安装vm-virtualbox">1.安装VM VirtualBox</h1>
+<h1 id="section-2-安装ubuntu">2.安装Ubuntu</h1>
+<h1 id="section-3-关于共享文件夹的处理">3.关于共享文件夹的处理：</h1>
+<p>在VM上设置后需要在虚拟机内上方【设备】-》【安装增强功能】</p>
+<p>若此时显示【未能加载虚拟光驱 VBoxsGuestAdditions.iso到虚拟电脑】，进入系统在侧边找到如图加载的虚拟光驱，右击，点击弹出，然后就可正常安装增强功能了。</p>
+<p>然后若无法找到共享文件夹，则打开命令行，输入sudo usermod -a -G vboxsf xxx(xxx是你当前注册Ubuntu的用户名)并重启虚拟机。</p>
+<p>（将用户添加到多个组）</p>
+<p>然后就可以使用共享文件夹了。</p>
+<h2 id="section-docker">Docker</h2>
+<p><a href="https://www.bilibili.com/video/BV1bA411g7op">https://www.bilibili.com/video/BV1bA411g7op</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/351541570">https://zhuanlan.zhihu.com/p/351541570</a></p>
+<p>查询所有容器</p>
+<pre><code>docker pa -a
+</code></pre>
+<p>创建容器</p>
+<pre><code>交互式容器
+docker run -it --name=容器名称 镜像名称 /bin/bash
+exit
+守护式容器
+docker run -di --name=容器名称 镜像名称
+docker exec -it
+</code></pre>
+<h3 id="section-安装出现问题">安装出现问题</h3>
+<p>在云端配置mmdetection中，遇到WARNING: Running pip as the ‘root’ user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: 12. Virtual Environments and Packages — Python 3.12.0 documentation报错</p>
+<p>要解决”Pip以’root’用户身份运行可能导致权限问题和与系统软件包管理器冲突的警告”，建议您使用虚拟环境。虚拟环境是一种隔离的Python环境，允许您在其中安装和管理软件包，而不会影响系统的其他部分。</p>
+<pre><code>python3 -m venv --help
+python3 -m venv mbyvenv
+source mbyvenv/bin/activate
+pip install package_name
+deactivate
+</code></pre>
+<h3 id="section-docker启动停止">docker启动停止</h3>
+<p>不要在服务器上执行</p>
+<pre><code>sy
+systemctl start docker
+systemctl stop docker
+systemctl restart docker
+</code></pre>
+<p>docker</p>
+<pre><code>docker images
+docker ps
+docker ps -a
+docker start id/name
+docker stop/kill id/name
+docker exec -it &lt;container_id_or_name&gt; /bin/bash
+</code></pre>
+<h3 id="section-常用的创建参数">常用的创建参数</h3>
+<p>注意：所有options要放在靠前面</p>
+<p>Usage: docker run [OPTIONS] IMAGE [COMMAND] [ARG…]</p>
+<pre><code>docker run -it &lt;镜像名&gt;:&lt;镜像tag&gt; /bin/bash
+docker run -it --name &lt;自定义容器名&gt; --gpus all -v &lt;服务器文件夹路径&gt;:&lt;容器内部自定义路径&gt; -p &lt;服务器端口&gt;:&lt;容器端口&gt; &lt;镜像名&gt;:&lt;镜像tag&gt; /bin/bash
+</code></pre>
+<ul>
+<li><p><code>-it</code>：<code>i</code> 表示交互模式（interact），<code>t</code> 表示终端模式（terminal），表示创建的容器可以进行命令行交互。</p>
+</li>
+<li><p><code>--name &lt;自定义容器名&gt;</code>：为创建的容器指定名称。建议命名中有 <code>项目名</code>、<code>姓名</code>、<code>环境名</code>三项。姓名是为了区分不同人创建的容器，环境名是因为一个项目可能需要多个不同环境协同工作。</p>
+</li>
+<li><p><code>--gpus all</code>：指定容器可以访问所有 GPU。如果不指定该参数，容器内部将无法使用 GPU 资源。</p>
+</li>
+<li><p><code>-v &lt;服务器文件夹路径&gt;:&lt;容器内部自定义路径&gt;</code>：将服务器上的某个文件夹映射到容器内部。这样做有以下好处：</p>
+<ol>
+<li>可以避免在服务器和容器之间传输大型文件，服务器和容器对该文件夹的操作会同步。</li>
+<li>解耦数据与环境。借助 Docker 镜像的支持，一组数据可以在多种环境下开发，同时避免因环境混乱而需要重新部署数据到另一个容器中。</li>
+</ol>
+</li>
+<li><p><code>-p &lt;服务器端口&gt;:&lt;容器端口&gt;</code>：将容器内部的端口映射到服务器的端口上。当需要通过网络从外部访问容器时（例如 Web 后端），需要指定该参数。</p>
+</li>
+<li><p><code>&lt;镜像名&gt;:&lt;镜像tag&gt;</code>：指定容器基于哪个镜像。可以从 <a href="https://hub.docker.com/">https://hub.docker.com</a> 上查询并下载镜像。</p>
+</li>
+<li><p><code>/bin/bash</code>：启动容器时执行的命令。这里启动了 Bash 终端。</p>
+</li>
+</ul>
+<pre><code>docker run -it --name mby_qwen --gpus all -v /home/mby/test:/test/ gpuci/miniconda-cuda:11.3-devel-ubuntu20.04 /bin/bash
+
+docker run -it --name mby_qwen2 --gpus all -v /home/mby/test:/test/ qwenllm/qwen:latest /bin/bash
+
+docker run -it --name mby_qwen --gpus all -v /home/mby/qwen_14b_chat:/qwen/ qwenllm/qwen:latest /bin/bash
+
+// gpt&gt;data
+docker run -it \
+--name mby1_gpt4_data \
+--gpus all \
+-v /home/mby/datatry:/home/datatry \
+-v /home/datas/SkyPile-150B:/home/SkyPile-150B:ro \
+gpuci/miniconda-cuda:11.3-devel-ubuntu20.04 \
+/bin/bash
+
+// mby（已关闭）
+docker run -it \
+--name mby \
+--gpus all \
+-p 6007:6007 \
+-p 9009:9009 \
+-v /home/mby/datatry:/home/datatry \
+-v /home/datas/SkyPile-150B:/home/SkyPile-150B:ro \
+gpuci/miniconda-cuda:11.3-devel-ubuntu20.04 \
+/bin/bash
+
+// mby2
+docker run -it \
+--name mby2 \
+--gpus all \
+-p 6007:6007 \
+-p 9009:9009 \
+-v /home/mby/datatry:/home/datatry \
+-v /home/ZhongYuLM:/home/ZhongYuLM \
+-v /home/datas/SkyPile-150B:/home/SkyPile-150B:ro \
+gpuci/miniconda-cuda:11.3-devel-ubuntu20.04 \
+/bin/bash
+
+// 做深度学习大作业使用(已关闭)
+docker run -it \
+--name mby_clip2 \
+--gpus all \
+-p 6008:6008 \
+-p 9010:9010 \
+--shm-size=8g \
+-v /home/mby/datatry:/home/datatry \
+-v /home/datas/SkyPile-150B:/home/SkyPile-150B:ro \
+mby_clip:latest \
+/bin/bash
+
+
+docker commit -a 'mby' -m 'temp' eb83d4d43913 mby_clip
+
+(base) root@localhost:/home# docker commit -a 'mby' -m 'temp' eb83d4d43913 mby_clip
+sha256:32380fb3979650035bce0f5b7fb49e3c02a6040c146b17d3eeb83b6dcc8ce7c9
+
+df -h | grep shm
+
+// 微调模型
+docker run -it \
+--name mby_qwen2 \
+--gpus all \
+-v /home/mby/test:/test/ \
+qwenllm/qwen:latest /bin/bash
+</code></pre>
+<p>参数详解</p>
+<p><a href="https://blog.csdn.net/wangshuai6707/article/details/132299930">https://blog.csdn.net/wangshuai6707/article/details/132299930</a></p>
+<p>docker run -it –name mby_crop –gpus all -v /home/mby/test:/test/ gpuci/miniconda-cuda:11.3-devel-ubuntu20.04 /bin/bash</p>
+<h2 id="section-huggingface">HuggingFace</h2>
+<pre><code>set HF_MIRROR_URL=https://huggingface.co.cn &amp;&amp; bash /workspace/LLaMA-Factory-main/utils/test_ppo_model/gsm8k.sh
+
+
+wget https://huggingface.co.cn
+
+huggingface-cli download bigcode/humanevalpack --repo-type dataset
+huggingface-cli scan-cache
+</code></pre>
+<h2 id="section-git">Git</h2>
+<p>小众问题：git提交记录太多了，想清空提交记录</p>
+<pre><code>(1) 创建新分支
+git checkout --orphan newBranch
+(2) 添加所有文件
+git add -A
+(3) 提交跟踪过的文件
+git commit -am “init commit”
+(4) 删除master分支
+git branch -D master
+(5) 重命名当前分支为master
+git branch -m master
+(6) 重新指定远端
+git remote set-url origin http://xxx
+(7)
+git push -f origin master
+
+可选
+(8) github的setting中切换default为main，删除main
+github会提示，接着进行下面的操作：
+git branch -m master main
+git fetch origin
+git branch -u origin/main main
+git remote set-head origin -a
+</code></pre>
+<h2 id="section-virtualbox">VirtualBox</h2>
+<p>★在VirtualBox上安装ubuntu系统（20.04）</p>
+<p>▲安装环境</p>
+<p>想要安装开发工具软件包，以拥有 sudo 权限用户身份或者 root 身份运行下面的命令：</p>
+<p>sudo apt update</p>
+<p>sudo apt install build-essential</p>
+<p>▲共享文件夹</p>
+<p>设置共享文件夹路径（Windows系统的路径，如E:/DataSets）和名称（挂载到Ubuntu系统中时候用的名称，如Win_DataSets）；勾选“固定分配”，其他不选。</p>
+<p>sudo apt-get install virtualbox-guest-dkms（再次安装增强功能）</p>
+<p>sudo adduser 用户名 vboxsf</p>
+<p>sudo mkdir ~/share</p>
+<p>sudo mount -t vboxsf VMshare ~/share</p>
+<p>以上可以保证使用共享文件夹，但坏处在于每次开机都要执行一次这个指令。</p>
+<p>再加上开机自动执行该指令</p>
+<p>（暂未成功）</p>
+<p>1.创建rc-local.service文件</p>
+<p>sudo cp /lib/systemd/system/rc-local.service /etc/systemd/system</p>
+<p>然后修改/etc/systemd/system/rc-local.service，在文件最下方添加如下两行：</p>
+<p>[Install]</p>
+<p>WantedBy=multi-user.target</p>
+<p>Alias=rc-local.service</p>
+<p>2.创建rc.local文件</p>
+<p>创建/etc/rc.local，里边写自己想要运行的命令。例：</p>
+<p>#!/bin/sh</p>
+<p>echo “This is test” &gt; /tmp/my.log</p>
+<p>exit 0</p>
+<p>给/etc/rc.local加上可执行权限</p>
+<p>sudo chmod +x /etc/rc.local</p>
+<p>3.测试</p>
+<p>重启虚拟机</p>
+<p>启动后可以发现：/tmp下已经有了my.log文件，里边内容为：”This is test”。</p>
+<p>systemctl命令</p>
+<p>启动服务</p>
+<p>sudo systemctl start rc-local.service</p>
+<p>查看服务状态</p>
+<p>sudo systemctl status rc-local.service</p>
+<p>▲换源</p>
+<p>sudo mousepad /etc/apt/sources.list</p>
+<p>之后一定要sudo apt update</p>
+<p>清华大学镜像地址：<a href="https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/">https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/</a></p>
+<p>▲添加右键打开终端</p>
+<ol>
+<li>sudo apt-get install nautilus-open-terminal</li>
+<li>nautilus -q</li>
+<li>nautilus &amp;</li>
+</ol>
+<p>▲14.04可以使用的源</p>
+<p>deb <a href="http://old-releases.ubuntu.com/ubuntu">http://old-releases.ubuntu.com/ubuntu</a> precise main universe restricted multiverse</p>
+<p>deb <a href="http://old-releases.ubuntu.com/ubuntu">http://old-releases.ubuntu.com/ubuntu</a> precise-security universe main multiverse restricted</p>
+<p>deb <a href="http://old-releases.ubuntu.com/ubuntu">http://old-releases.ubuntu.com/ubuntu</a> precise-updates universe main multiverse restricted</p>
+<p>deb <a href="http://old-releases.ubuntu.com/ubuntu">http://old-releases.ubuntu.com/ubuntu</a> precise-proposed universe main multiverse restricted</p>
+<p>▲14.04配置网络</p>
+<p>进入etc/NetworkManager,找到 Networkmanager.conf文件</p>
+<p>修改使managed=true</p>
+<p>cd.. 再cd network</p>
+<p>主要是修改static变成dhcp</p>
+<p>但顺便配置一下地址</p>
+<pre><code>auto lo
+iface lo inet loopback
+
+# The primary network interface  
+auto eth0  #表示让网卡开机自动挂载eth0
+iface eth0 inet dhcp 
+address 192.168.56.1  
+gateway 192.168.2.254  
+netmask 255.255.255.0  
+#network 192.168.2.0  
+#broadcast 192.168.2.255
+</code></pre>
+<p>即可联网</p>
+<p>▲E: 您在 /var/cache/apt/archives/ 上没有足够的可用空间的解决方法。</p>
+<p>要解决此问题，您可以按照以下步骤操作：</p>
+<pre><code>sudo apt-get autoclean
+</code></pre>
+<p>这将删除当前未安装的所有软件包。如果那不能释放足够的空间，请使用<code>sudo apt-get clean</code>。这将清除所有<code>.debs</code>下载和/或安装的内容。</p>
+<p>▲切换默认终端：</p>
+<pre><code>sudo update-alternatives --config x-terminal-emulator
+</code></pre>
+<h2 id="section-python">Python</h2>
+<p>简明教程</p>
+<p><a href="https://mp.weixin.qq.com/s/4rRoWG8PaBNdXwo8rTAklQ">https://mp.weixin.qq.com/s/4rRoWG8PaBNdXwo8rTAklQ</a></p>
+<h3 id="section-1-anaconda使用">1 anaconda使用</h3>
+<p>▲1.1 navigator弹出.cli文件</p>
+<p>navigator一直弹出vscode显示的.cli界面，解决方法是用管理员权限打开，就不会出现这个问题了</p>
+<p>▲1.2 创建与进出虚拟环境（navigator/prompt）</p>
+<p>通过命令行创建虚拟环境(直接用navigator可视化创建也可以)</p>
+<pre><code>conda create -n 虚拟环境名字 python=python版本 #创建虚拟环境
+conda activate 虚拟环境名字 #进入虚拟环境
+conda deactivate #退出虚拟环境
+conda remove -n 虚拟环境名字 --all #删除虚拟环境
+
+
+#查看帮助
+conda env --help    
+#查看已安环境
+conda env list                               #列出所有的虚拟环境
+conda list --name [虚拟环境名]            #查看指定虚拟环境下的package
+conda list --name base    # 查看默认主环境的package
+#创建
+conda create --name [虚拟环境名] [python的版本] [需要的包]
+eg:
+conda create --name myenv
+conda create --name myenv python=2.7
+conda create --name myenv pytohon=2.7 numpy scipy
+#克隆
+conda create --name [虚拟环境名] --clone [colne的环境]
+eg:
+conda create --name B --clone A  #创建一个和A环境一样的虚拟环境B
+conda create --name test3 --clone test2  # 克隆test2环境并命名为test3
+conda create --name pdf2doi --clone base #克隆主环境base并命名为pdf2doi
+#删除
+conda remove --name [虚拟环境名] -all
+# 激活/取消（默认的环境是base）
+conda activate [虚拟环境名]
+conda deactivate [虚拟环境名]
+</code></pre>
+<p>▲1.3 以pytorch为例安装包</p>
+<p>navigator的安装会出问题（说是版本不对）</p>
+<p>可以用prompt的powershell（管理员模式）安装</p>
+<p>从官网<a href="https://pytorch.org/%E8%8E%B7%E5%8F%96%E5%91%BD%E4%BB%A4%E8%A1%8C">https://pytorch.org/获取命令行</a></p>
+<pre><code>conda install pytorch torchvision torchaudio cpuonly -c pytorch
+</code></pre>
+<p>进入python3-11环境（conda activate），安装即可，正常会出现三个done，最后done结束安装。</p>
+<p>▲1.4 安装pytorch-cuda</p>
+<p>torch.cuda.is_available()若返回true则显卡可被使用</p>
+<p>▲1.5安装第三方包的时候出错找不到</p>
+<p>使用以下语句</p>
+<p>原理：将<a href="https://so.csdn.net/so/search?q=conda-forge&amp;spm=1001.2101.3001.7020">conda-forge</a>添加到系统默认的channel列表中，简单来说就是增加搜索路径，这样你在执行安装命令的时候就不仅仅在原来的channel目录中搜索，也会在新增的conda-forge channel中查找。</p>
+<pre><code>conda config --append channels conda-forge
+</code></pre>
+<p>▲1.6 添加源</p>
+<pre><code>conda config --add channels https://mirrors.aliyun.com/anaconda/pkgs/main/
+conda config --add channels https://mirrors.aliyun.com/anaconda/pkgs/free/
+conda config --set show_channel_urls yes
+</code></pre>
+<p>▲1.7 pycharm使用anaconda环境</p>
+<p>设置-python解释器-添加一个配置好的anaconda环境</p>
+<p>注意：由于版本问题，不要使用conda环境那个选项，选用第三项“系统解释器”，然后找到环境的exe</p>
+<p>对于环境名称python3-11，有</p>
+<pre><code>E:\\anaconda\envs\python3-11\python.exe
+</code></pre>
+<p><a href="https://blog.csdn.net/qq_45659165/article/details/125851282?ydreferer=aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzM5NDgwMTc3P3R5cGU9bGF0ZWx5">https://blog.csdn.net/qq_45659165/article/details/125851282?ydreferer=aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzM5NDgwMTc3P3R5cGU9bGF0ZWx5</a></p>
+<p>导出当前环境依赖包信息</p>
+<p>pip freeze &gt; ./requirements.txt</p>
+<p>★安装软件包</p>
+<p>在terminal终端，而不是python控制台</p>
+<p>pip install -i <a href="https://pypi.tuna.tsinghua.edu.cn/simple">https://pypi.tuna.tsinghua.edu.cn/simple</a> +自己需要的包</p>
+<h3 id="section-2-python自动化-pyautogui">2 python自动化：pyautogui</h3>
+<p>▲2.1GUI 控制功能</p>
+<p>控制鼠标键盘使用的模块为：pyautogui，这个模块操作起鼠标键盘的时候，非常的迅速，而且如果该模块控制了鼠标后，程序比较难关闭，这时我们有两个方法专门针对以上的情况：</p>
+<p>2.1.1 自动 防故障功能</p>
+<pre><code>pyautogui.FAILSAFE =False
+</code></pre>
+<p>默认这项功能为True, 这项功能意味着：当鼠标的指针在屏幕的左上角，程序会报错；目的是为了防止程序无法停止；</p>
+<p>2.1.2 停顿功能</p>
+<pre><code>pyautogui.PAUSE = 1
+</code></pre>
+<p>意味着所有pyautogui的指令都要暂停一秒；其他指令不会停顿；这样做，可以防止键盘鼠标操作太快；</p>
+<p>▲2.2鼠标操作</p>
+<p>（1）控制鼠标移动</p>
+<p>获得屏幕分辨率</p>
+<pre><code>print(pyautogui.size())   # 返回所用显示器的分辨率； 输出：Size(width=1920, height=1080)
+width,height = pyautogui.size()
+print(width,height)  # 1920 1080
+</code></pre>
+<p>移动鼠标</p>
+<p>移动到指定位置</p>
+<pre><code>pyautogui.moveTo(100,300,duration=1)
+</code></pre>
+<p>将鼠标移动到指定的坐标；duration 的作用是设置移动时间，所有的gui函数都有这个参数，而且都是可选参数；</p>
+<p>按方向移动</p>
+<pre><code>pyautogui.moveRel(100,500,duration=4)   # 第一个参数是左右移动像素值，第二个是上下，
+</code></pre>
+<p>向右移动100px，向下移动500px, 这个过程持续 1 秒钟；</p>
+<p>获取鼠标位置</p>
+<pre><code>print(pyautogui.position())   # 得到当前鼠标位置
+</code></pre>
+<p>输出：Point(x=200, y=800)</p>
+<p>（2）控制鼠标点击</p>
+<p>单击鼠标</p>
+<pre><code>pyautogui.click(10,10)   # 鼠标点击指定位置，默认左键
+pyautogui.click(10,10,button='left')  # 单击左键
+pyautogui.click(1000,300,button='right')  # 单击右键
+pyautogui.click(1000,300,button='middle')  # 单击中间
+</code></pre>
+<p>双击鼠标</p>
+<pre><code>pyautogui.doubleClick(10,10)  # 指定位置，双击左键
+pyautogui.rightClick(10,10)   # 指定位置，双击右键
+pyautogui.middleClick(10,10)  # 指定位置，双击中键
+</code></pre>
+<p>点击 &amp; 释放</p>
+<pre><code>pyautogui.mouseDown()   # 鼠标按下
+pyautogui.mouseUp()    # 鼠标释放
+</code></pre>
+<p>（3）控制鼠标拖动</p>
+<p>拖动到指定位置</p>
+<pre><code>pyautogui.dragTo(100,300,duration=1)
+</code></pre>
+<p>将鼠标拖动到指定的坐标；duration 的作用是设置移动时间，所有的gui函数都有这个参数，而且都是可选参数；</p>
+<p>按方向拖动</p>
+<pre><code>pyautogui.dragRel(100,500,duration=4)   # 第一个参数是左右移动像素值，第二个是上下，
+</code></pre>
+<p>向右拖动100px，向下拖动500px, 这个过程持续 1 秒钟；</p>
+<p>（4）控制鼠标滚动</p>
+<p>控制鼠标滚动的函数是scroll()， 传入一个整数的参数，说明向上或向下滚动多少个单位；单位根据操作系统不同而不同；</p>
+<pre><code>pyautogui.scroll(300)  # 向上滚动300个单位；
+</code></pre>
+<p>▲2.3屏幕处理</p>
+<p>（1）获取屏幕截图</p>
+<p>我们控制鼠标的操作，不能盲目的进行，所以我们需要监控屏幕上的内容，从而决定要不要进行对应的操作， pyautogui 提供了一个方法screenshot()，可以返回一个Pillow的image对象；</p>
+<p>这里有三个常用函数：</p>
+<pre><code>im = pyautogui.screenshot()：返回屏幕的截图，是一个Pillow的image对象
+im.getpixel((500, 500))：返回im对象上，（500，500）这一点像素的颜色，是一个RGB元组
+pyautogui.pixelMatchesColor(500,500,(12,120,400)) ：是一个对比函数，对比的是屏幕上（500，500）这一点像素的颜色，与所给的元素是否相同；
+</code></pre>
+<p>保存屏幕截图</p>
+<pre><code>im = pyautogui.screenshot()
+im.save('屏幕截图.png')
+</code></pre>
+<p>（2） 识别图像</p>
+<p>首先，我们需要先获得一个屏幕快照，例如我们想要点赞，我们就先把大拇指的图片保存下来；然后使用函数：locateOnScreen(‘zan.png’) ，如果可以找到图片，则返回图片的位置，如：Box(left=25, top=703, width=22, height=22)；如果找不到图片，则返回None;<br>如果，屏幕上有多处图片可以匹配，则需要使用locateAllOnScreen(‘zan.png’) ，如果匹配到多个值，则返回一个list，参考如下：</p>
+<pre><code>import pyautogui
+pyautogui.PAUSE = 1
+#图像识别一个
+btm = pyautogui.locateOnScreen('zan.png')
+print(btm)  # Box(left=1280, top=344, width=22, height=22)
+
+#图像识别多个
+btm = pyautogui.locateAllOnScreen('zan.png')
+print(list(btm))  # [Box(left=1280, top=344, width=22, height=22), Box(left=25, top=594, width=22, height=22)]
+
+pyautogui.center((left, top, width, height)) 返回指定位置的中心点；这样，我们就可以再配合鼠标操作点击找到图片的中心
+</code></pre>
+<p>▲2.4键盘输入</p>
+<p>（1）键盘输入函数</p>
+<p>pyautogui.keyDown() ： 模拟按键按下；<br>pyautogui.keyUp() ： 模拟按键释放；<br>pyautogui.press() ： # 就是调用keyDown() &amp; keyUp(),模拟一次按键；<br>pyautogui.typewrite(‘this’,0.5) ： 第一参数是输入内容，第二个参数是每个字符间的间隔时间；<br>pyautogui.typewrite([‘T’,’h’,’i’,’s’])：typewrite 还可以传入单字母的列表；</p>
+<p>举例：</p>
+<pre><code>pyautogui.keyDown('shift')    # 按下shift
+pyautogui.press('4')    # 按下 4
+pyautogui.keyUp('shift')   # 释放 shift
+</code></pre>
+<p>输出： $ ；</p>
+<pre><code>pyautogui.typewrite('$$$$', 0.5)
+</code></pre>
+<p>缓慢的输出：</p>
+<p>（2）键盘特殊按键</p>
+<p>有时我们需要输入一些特殊的按键，比如向左的箭头，这些有相对应的键盘字符串表示，例如：</p>
+<p>pyautogui.typewrite([‘T’,’i’,’s’,’left’,’left’,’h’,]) # 输出：This<br>1<br>解释：这里的left就是向左的箭头；诸如此类的键盘字符串，还有很多，参考下表：</p>
+<p>键盘字符串 说明<br>enter(或return 或 \n) 回车<br>esc ESC键<br>shiftleft, shiftright 左右SHIFT键<br>altleft, altright 左右ALT键<br>ctrlleft, ctrlright 左右CTRL键<br>tab (\t) TAB键<br>backspace, delete BACKSPACE 、DELETE键<br>pageup, pagedown PAGE UP 和 PAGE DOWN键<br>home, end HOME 和 END键<br>up, down, left,right 箭头键<br>f1, f2, f3…. f12 F1…….F12键<br>volumemute, volumedown,volumeup 声音变大变小静音（有些键盘没有）<br>pause PAUSE键，暂停键<br>capslock CAPS LOCK 键<br>numlock NUM LOCK 键<br>scrolllock SCROLLLOCK 键<br>insert INSERT键<br>printscreen PRINT SCREEN键<br>winleft, winright Win键（windows ）<br>command command键（Mac OS X ）<br>option option（Mac OS X）</p>
+<p>（3）快捷键</p>
+<p>如果我们需要模拟复制的快捷键 ctrl + c ，如果用前面的方法，则代码为：</p>
+<p>pyautogui.keyDown(‘ctrl’)<br>pyautogui.keyDown(‘c’)<br>pyautogui.keyUp(‘c’)<br>pyautogui.keyUp(‘ctrl’)<br>快捷键的按键与释放顺序非常关键，这时我们可以使用 pyautogui.hotkey()，这个函数可以接受多个参数，按传入顺序按下，再按照相反顺序释放。上述快捷键 ctrl + c ，可以将代码变为：</p>
+<pre><code>pyautogui.hotkey('ctrl','c')
+</code></pre>
+<p>▲2.5提示信息框</p>
+<p>（1）提示框/警告框</p>
+<pre><code>import pyautogui
+a = pyautogui.alert(text='This is an alert box.', title='Test')
+print(a)
+</code></pre>
+<p>输出如下图：点击确定，返回值为‘OK’</p>
+<p>（2）选择框</p>
+<pre><code>import pyautogui
+a = pyautogui.confirm('选择一项', buttons=['A', 'B', 'C'])
+print(a)
+</code></pre>
+<p>输出如下图：点击B选项，返回值为‘B’</p>
+<p>（3）密码输入</p>
+<pre><code>import pyautogui
+a = pyautogui.password('Enter password (text will be hidden)')
+print(a)
+</code></pre>
+<p>输出如下图：输入密码，显示为密文，点击OK，返回值为刚刚输入的值；</p>
+<p>（4）普通输入</p>
+<pre><code>import pyautogui
+a = pyautogui.prompt('请输入一个数字：')
+print(a)
+</code></pre>
+<p>输出如下图：显示为明文，点击OK，返回值为刚刚输入的值；</p>
+<h3 id="section-3-pytorch使用">★3 pytorch使用</h3>
+<p>全部转化为tensor格式</p>
+<h3 id="section-4-lightning的使用">★4 lightning的使用</h3>
+<p><a href="https://zhuanlan.zhihu.com/p/659631467">https://zhuanlan.zhihu.com/p/659631467</a></p>
+<h3 id="section-安装cuda">安装cuda</h3>
+<p>参考：<a href="https://zhuanlan.zhihu.com/p/601368710">https://zhuanlan.zhihu.com/p/601368710</a></p>
+<p>本机驱动版本：517.47，查询得最高可装CUDA 11.7</p>
+<p>查询NVIDA官网：<a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#</a></p>
+<p>安装链接：<a href="https://developer.nvidia.com/cuda-11-7-1-download-archive?target_os=Windows&amp;target_arch=x86_64&amp;target_version=10&amp;target_type=exe_local">https://developer.nvidia.com/cuda-11-7-1-download-archive?target_os=Windows&amp;target_arch=x86_64&amp;target_version=10&amp;target_type=exe_local</a></p>
+<p>Graphviz安装配置好后无法import的问题</p>
+<p>进入到Prompt中pip install graphviz就可以了！</p>
+<p><a href="https://blog.csdn.net/weixin_45956028/article/details/113621632">https://blog.csdn.net/weixin_45956028/article/details/113621632</a></p>
+</div> </article> </div>  </div> </div> </main> <footer class="foot wrap"> <a href="/">
+Wolf’s void<span>.</span> </a> <small>© Wolf · 个人主页</small> <a href="#main" class="top" aria-label="回到页首">
+↑
+</a> </footer> <aside class="music-player" aria-label="网易云音乐播放器"> <iframe title="网易云音乐 · 旧站单曲播放器" width="200" height="86" src="https://music.163.com/outchain/player?type=2&id=2659987496&auto=0&height=66"></iframe> </aside> <canvas data-astro-transition-persist="cursor-dust" class="cursor-dust" aria-hidden="true"></canvas> <canvas data-astro-transition-persist="click-burst" class="click-burst" aria-hidden="true"></canvas> <script type="module">const T=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});function L(){const a=document.querySelector(".mast-time");if(!a)return;const i=new Date,o=[i.getFullYear(),i.getMonth()+1,i.getDate()].map(c=>String(c).padStart(2,"0")).join(".");a.textContent=`${o}　${T.format(i)}`,a.dateTime=i.toISOString()}setInterval(L,15e3);function W(){L();const a=new AbortController,i={signal:a.signal};document.addEventListener("astro:before-swap",()=>a.abort(),{once:!0}),document.querySelector(".all-projects")?.addEventListener("click",()=>document.querySelector(".project-dialog").showModal(),i)}document.addEventListener("astro:page-load",W);function b(a,i){const o=a.getContext("2d"),c=i.getContext("2d");if(!o||!c)return;const v=matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");let u=[],l=[],d,m,y,f;function M(){const n=Math.min(devicePixelRatio,2);for(const e of[o,c])e.canvas.width=Math.round(innerWidth*n),e.canvas.height=Math.round(innerHeight*n),e.setTransform(n,0,0,n,0,0);u=Array.from({length:99},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:Math.random()*2-1,vy:Math.random()*2-1}))}function w(n,e,t,s){const r=n.x-e.x,h=n.y-e.y,x=r*r+h*h;if(x>=t)return;if(e===d&&x>=t/2){const p=1-Math.pow(.97,s);n.x-=r*p,n.y-=h*p}const E=1-x/t;o.lineWidth=E/2,o.strokeStyle=`rgba(0,0,0,${Math.min(1,E+.2)})`,o.beginPath(),o.moveTo(n.x,n.y),o.lineTo(e.x,e.y),o.stroke()}function S(n){const e=Math.min((n-(y??n))/16.666666666666668,2);y=n,o.clearRect(0,0,innerWidth,innerHeight),u.forEach((t,s)=>{t.x+=t.vx*e,t.y+=t.vy*e,(t.x>innerWidth||t.x<0)&&(t.vx*=-1),(t.y>innerHeight||t.y<0)&&(t.vy*=-1),t.x=Math.max(0,Math.min(innerWidth,t.x)),t.y=Math.max(0,Math.min(innerHeight,t.y)),o.fillRect(t.x-.5,t.y-.5,1,1);for(let r=s+1;r<u.length;r++)w(t,u[r],6e3,e);d&&w(t,d,2e4,e)}),c.clearRect(0,0,innerWidth,innerHeight),l=l.filter(t=>t.y<innerHeight&&t.x>=0&&t.x<=innerWidth);for(const t of l)t.x+=t.vx*e,t.y+=t.vy*e,t.vy+=.3*e,c.fillStyle=t.color,c.beginPath(),c.arc(t.x,t.y,2,0,2*Math.PI),c.fill();m=requestAnimationFrame(S)}function g(){if(f?.abort(),cancelAnimationFrame(m),d=null,y=null,l=[],!v.matches||document.hidden){a.width=i.width=1;return}M(),f=new AbortController;const n={signal:f.signal,passive:!0};window.addEventListener("resize",M,n),window.addEventListener("pointermove",e=>{e.pointerType==="mouse"&&(d={x:e.clientX,y:e.clientY})},n),window.addEventListener("pointerout",e=>{e.relatedTarget||(d=null)},n),window.addEventListener("blur",()=>{d=null},n),window.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")for(let t=0;t<10;t++){const s=Math.PI+Math.random()*2-1,r=1+Math.random()*5,h="#"+Array.from({length:6},()=>(8+Math.floor(Math.random()*8)).toString(16)).join("");l.push({x:e.clientX,y:e.clientY,vx:Math.sin(s)*r,vy:Math.cos(s)*r,color:h})}},n),m=requestAnimationFrame(S)}v.addEventListener("change",g),document.addEventListener("visibilitychange",g),g()}b(document.querySelector(".cursor-dust"),document.querySelector(".click-burst"));</script> </body> </html> <script type="module">class g extends HTMLElement{connectedCallback(){const o=this.querySelector(".toc-links"),s=Array.from(o.querySelectorAll("a")),r=s.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));let c=-1,i=0;const p=()=>{i=0;const a=parseFloat(getComputedStyle(r[0]).scrollMarginTop)+2;let l=0,d=r.length;for(;l<d;){const u=Math.floor((l+d)/2);r[u].getBoundingClientRect().top<=a?l=u+1:d=u}const m=Math.max(0,l-1);if(m===c)return;s[c]?.removeAttribute("aria-current"),c=m;const h=s[m];h.setAttribute("aria-current","location");const e=h.getBoundingClientRect(),t=o.getBoundingClientRect();e.top<t.top?o.scrollTop+=e.top-t.top:e.bottom>t.bottom&&(o.scrollTop+=e.bottom-t.bottom),e.left<t.left?o.scrollLeft+=e.left-t.left:e.right>t.right&&(o.scrollLeft+=e.right-t.right)},n=()=>{i||(i=requestAnimationFrame(p))};window.addEventListener("scroll",n,{passive:!0}),window.addEventListener("resize",n);const f=new ResizeObserver(n);f.observe(this.parentElement),n(),this.cleanup=()=>{cancelAnimationFrame(i),f.disconnect(),window.removeEventListener("scroll",n),window.removeEventListener("resize",n)}}disconnectedCallback(){this.cleanup?.()}}customElements.define("article-outline",g);</script>

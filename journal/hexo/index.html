@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/folio-assets/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Wolf 的个人主页，摄影、文字与开源项目。"><title>基于Hexo自建一个github托管的静态网页 · Wolf’s void</title><link rel="icon" href="/folio/icon.svg"><link rel="stylesheet" href="/folio/site.css"><link rel="stylesheet" href="/folio-assets/index.DeqlCY30.css"></head> <body class="portfolio inside-page"> <a class="skip" href="#main">
+跳到正文
+</a> <header class="mast wrap"> <a href="/" class="brand" aria-label="Wolf's void 首页"> <i aria-hidden="true">W</i> Wolf's void
+</a> <time class="mast-time" aria-label="本地时间"></time> </header> <main id="main" class="wrap"> <div class="inside-grid"> <aside class="dock"> <nav class="platform-links" aria-label="我的平台" data-astro-cid-srafodzh> <a href="https://www.xiaohongshu.com/user/profile/649a5fe20000000010036f31" data-brand="xiaohongshu" title="在小红书看摄影" aria-label="在小红书看摄影" data-astro-cid-srafodzh> <img src="/folio/marks/xiaohongshu.svg" alt="小红书" data-astro-cid-srafodzh> </a><a href="https://blog.csdn.net/qq_39480177" data-brand="csdn" title="在 CSDN 读博客" aria-label="在 CSDN 读博客" data-astro-cid-srafodzh> <img src="/folio/marks/csdn.svg" alt="CSDN" data-astro-cid-srafodzh> </a><a href="https://github.com/wolfvoid" data-brand="github" title="在 GitHub 看项目" aria-label="在 GitHub 看项目" data-astro-cid-srafodzh> <img src="/folio/marks/github.svg" alt="GitHub" data-astro-cid-srafodzh> </a><a href="https://space.bilibili.com/364744389" data-brand="bilibili" title="在 B 站看生活动态" aria-label="在 B 站看生活动态" data-astro-cid-srafodzh> <img src="/folio/marks/bilibili.svg" alt="哔哩哔哩" data-astro-cid-srafodzh> </a> </nav>  <nav class="local-links" aria-label="站内导航"> <a href="/">首页</a><a href="/journal/">手记</a><a href="/friends/">友链</a><a href="/guestbook/">私信</a> </nav> </aside> <div class="inside-content">  <div class="article-layout with-toc"> <article-outline class="article-toc"> <nav aria-label="文章目录"> <strong>目录</strong> <div class="toc-links"> <a href="#section-建立github密钥" style="--indent:0">建立github密钥</a><a href="#section-确保node和npm已安装" style="--indent:0">确保node和npm已安装</a><a href="#section-安装hexo" style="--indent:0">安装Hexo</a><a href="#section-hexo常用命令" style="--indent:0">Hexo常用命令</a><a href="#section-推送网站" style="--indent:0">推送网站</a><a href="#section-安装nvm" style="--indent:0">安装nvm</a><a href="#section-基本搭建结束符" style="--indent:0">★基本搭建结束符★</a><a href="#section-闪烁之狐主题" style="--indent:0">闪烁之狐主题</a><a href="#section-解决更换主题后无法显示的问题" style="--indent:0">解决更换主题后无法显示的问题</a><a href="#section-解决无法连接github的问题" style="--indent:0">解决无法连接github的问题</a><a href="#section-如何向github仓库上传文件" style="--indent:0">如何向github仓库上传文件</a> </div> </nav> </article-outline> <article class="reading"> <a class="back" href="/journal/">← 全部手记</a> <div class="kicker muted">2023-08-25 / webpage<span class="article-tag"> #Hexo</span></div> <h1>基于Hexo自建一个github托管的静态网页</h1> <div class="body"><h2 id="section-建立github密钥">建立github密钥</h2>
+<pre><code>git config --global user.name wolfvoid
+git config --global user.email 1055320990@qq.com
+三个回车，根据提示内容找到密钥储存地址，复制密钥在github上的ssh部分添加
+ssh git@github.com
+</code></pre>
+<p>经历如下过程，出现如下结果</p>
+<pre><code>y@LAPTOP-S8GDLRKI MINGW64 ~/Desktop
+$ ssh git@github.com
+The authenticity of host 'github.com (20.205.243.166)' can't be established.
+ED25519 key fingerprint is 密码.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+PTY allocation request failed on channel 0
+Hi wolfvoid! You've successfully authenticated, but GitHub does not provide shell access.
+Connection to github.com closed.
+
+y@LAPTOP-S8GDLRKI MINGW64 ~/Desktop
+$ ssh git@github.com
+PTY allocation request failed on channel 0
+Hi wolfvoid! You've successfully authenticated, but GitHub does not provide shell access.
+Connection to github.com closed.
+</code></pre>
+<p>第二次表示匹配成功</p>
+<h2 id="section-确保node和npm已安装">确保node和npm已安装</h2>
+<h2 id="section-安装hexo">安装Hexo</h2>
+<p>命令行如下</p>
+<pre><code>npm install -g hexo-cli 
+hexo init My_blog
+cd My_blog
+hexo new test_my_site
+hexo g
+hexo s
+</code></pre>
+<p>接下来在本地localhost:4000可见初始网页</p>
+<h2 id="section-hexo常用命令">Hexo常用命令</h2>
+<pre><code>npm install hexo -g #安装Hexo
+npm update hexo -g #升级
+hexo init #初始化博客
+
+命令简写
+hexo n "我的博客" == hexo new "我的博客" #新建文章
+hexo g == hexo generate #生成
+hexo s == hexo server #启动服务预览
+hexo d == hexo deploy #部署
+
+hexo server #Hexo会监视文件变动并自动更新，无须重启服务器
+hexo server -s #静态模式
+hexo server -p 5000 #更改端口
+hexo server -i 192.168.1.1 #自定义 IP
+hexo clean #清除缓存，若是网页正常情况下可以忽略这条命令
+</code></pre>
+<h2 id="section-推送网站">推送网站</h2>
+<p>blog根目录里的_config.yml文件称为站点配置文件</p>
+<p>themes文件夹，里面也有个_config.yml文件，这个称为主题配置文件</p>
+<p>打开站点的配置文件_config.yml，翻到最后修改为：</p>
+<pre><code>deploy:
+  type: git
+  repo: https://github.com/wolfvoid/wolfvoid.github.io.git
+  branch: master
+</code></pre>
+<p>这里应该是有问题的，后面会修改</p>
+<pre><code>npm install hexo-deployer-git --save
+hexo clean 
+hexo g 
+hexo d
+</code></pre>
+<p>报错如下</p>
+<pre><code>(base) PS E:\My_blog\My_blog&gt; npm install hexo-deployer-git --save
+npm ERR! Cannot read properties of null (reading 'matches')
+
+npm ERR! A complete log of this run can be found in:
+npm ERR! C:\Users\y\AppData\Local\npm-cache\_logs\2023-08-24T17_51_02_435Z-debug-0.log
+</code></pre>
+<p>原因：我的node版本太高了，反正就是不符合要求</p>
+<p>补救方法：安装适合版本的node。为了方便管理，直接安装nvm</p>
+<h2 id="section-安装nvm">安装nvm</h2>
+<p><a href="https://www.rstk.cn/news/1475977.html?action=onClick">https://www.rstk.cn/news/1475977.html?action=onClick</a></p>
+<p>注意在E:\nvm\nvm\settings.txt中替换镜像源为</p>
+<pre><code>node_mirror:https://npm.taobao.org/mirrors/node/
+npm_mirror:https://npm.taobao.org/mirrors/npm/
+</code></pre>
+<p>注意路径为</p>
+<p>image-20230825151837550</p>
+<p>出现安装nvm后node和npm无法正常显示的问题</p>
+<p><a href="https://blog.csdn.net/taylorzun/article/details/105471841">https://blog.csdn.net/taylorzun/article/details/105471841</a></p>
+<h2 id="section-基本搭建结束符">★基本搭建结束符★</h2>
+<p>至此网站基本的工作完成了，主题为landscape，太low了，我想要更换主题</p>
+<h2 id="section-闪烁之狐主题">闪烁之狐主题</h2>
+<p>hexo-theme-matery的示例网站：<a href="http://blinkfox.com/">http://blinkfox.com/</a></p>
+<p>介绍网站<a href="https://zhuanlan.zhihu.com/p/35668237">https://zhuanlan.zhihu.com/p/35668237</a></p>
+<p>★详见“闪烁之狐”主题的README</p>
+<p>根据该README文件完成了新建所有页的操作</p>
+<p>并完成了插件构建</p>
+<h2 id="section-解决更换主题后无法显示的问题">解决更换主题后无法显示的问题</h2>
+<p>hexo更换主题后出现问题：WARN No layout: index.html</p>
+<p><a href="https://blog.csdn.net/weixin_44460555/article/details/111866191">https://blog.csdn.net/weixin_44460555/article/details/111866191</a></p>
+<p>主要来说就是下载的包名字是hexo-theme-matery-master，而设置里面是用的hexo-theme-matery，它找不到了。把它对应起来就好了。</p>
+<h2 id="section-解决无法连接github的问题">解决无法连接github的问题</h2>
+<p>解决无法连接github的 Connection was reset问题</p>
+<pre><code>fatal: unable to access 'https://github.com/wolfvoid/wolfvoid.github.io.git/': Recv failure: Connection was reset
+FATAL Something's wrong. Maybe you can find the solution here: https://hexo.io/docs/troubleshooting.html
+Error: Spawn failed
+    at ChildProcess.&lt;anonymous&gt; (E:\My_blog\blog\node_modules\hexo-util\lib\spawn.js:51:21)
+    at ChildProcess.emit (node:events:390:28)
+    at ChildProcess.cp.emit (E:\My_blog\blog\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at Process.ChildProcess._handle.onexit (node:internal/child_process:290:12)
+</code></pre>
+<p>解决方法：</p>
+<p>_config.yml文件修改为</p>
+<pre><code>deploy:
+  type: git
+  repo: git@github.com:wolfvoid/wolfvoid.github.io.git
+  branch: master
+</code></pre>
+<h2 id="section-如何向github仓库上传文件">如何向github仓库上传文件</h2>
+<p>（使用github作为图床）</p>
+<pre><code>git init #把这个文件夹变成git
+git status #查看文件夹里的文件的情况
+git add xxxx #添加东西
+git commit -m '我提交了xxx' #注释
+建立github密钥联系
+建立GitHub上的仓库
+git remote add origin git@github.com:wolfvoid/pictures.git
+#若初次上传
+git push -u origin master
+若已经有过东西
+git pull --rebase origin master
+git push origin master
+</code></pre>
+<p>使用上述方法出错如下</p>
+<pre><code>$ git push origin master
+error: src refspec master does not match any
+error: failed to push some refs to 'github.com:wolfvoid/pictures.git'
+</code></pre>
+<p>错误原因是git上的master和github上的main不符合（有病吧）</p>
+<p><a href="https://blog.csdn.net/gongdamrgao/article/details/115032436?spm=1001.2014.3001.5502">https://blog.csdn.net/gongdamrgao/article/details/115032436?spm=1001.2014.3001.5502</a></p>
+<p>操作流程：</p>
+<pre><code>git clone git@github.com:wolfvoid/pictures.git #先把远程仓库扒下来
+git add xxxx #添加东西
+git commit -m '我提交了xxx' #注释
+git push origin main
+</code></pre>
+<p>这样应该就没问题了</p>
+</div> </article> </div>  </div> </div> </main> <footer class="foot wrap"> <a href="/">
+Wolf’s void<span>.</span> </a> <small>© Wolf · 个人主页</small> <a href="#main" class="top" aria-label="回到页首">
+↑
+</a> </footer> <aside class="music-player" aria-label="网易云音乐播放器"> <iframe title="网易云音乐 · 旧站单曲播放器" width="200" height="86" src="https://music.163.com/outchain/player?type=2&id=2659987496&auto=0&height=66"></iframe> </aside> <canvas data-astro-transition-persist="cursor-dust" class="cursor-dust" aria-hidden="true"></canvas> <canvas data-astro-transition-persist="click-burst" class="click-burst" aria-hidden="true"></canvas> <script type="module">const T=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});function L(){const a=document.querySelector(".mast-time");if(!a)return;const i=new Date,o=[i.getFullYear(),i.getMonth()+1,i.getDate()].map(c=>String(c).padStart(2,"0")).join(".");a.textContent=`${o}　${T.format(i)}`,a.dateTime=i.toISOString()}setInterval(L,15e3);function W(){L();const a=new AbortController,i={signal:a.signal};document.addEventListener("astro:before-swap",()=>a.abort(),{once:!0}),document.querySelector(".all-projects")?.addEventListener("click",()=>document.querySelector(".project-dialog").showModal(),i)}document.addEventListener("astro:page-load",W);function b(a,i){const o=a.getContext("2d"),c=i.getContext("2d");if(!o||!c)return;const v=matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");let u=[],l=[],d,m,y,f;function M(){const n=Math.min(devicePixelRatio,2);for(const e of[o,c])e.canvas.width=Math.round(innerWidth*n),e.canvas.height=Math.round(innerHeight*n),e.setTransform(n,0,0,n,0,0);u=Array.from({length:99},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:Math.random()*2-1,vy:Math.random()*2-1}))}function w(n,e,t,s){const r=n.x-e.x,h=n.y-e.y,x=r*r+h*h;if(x>=t)return;if(e===d&&x>=t/2){const p=1-Math.pow(.97,s);n.x-=r*p,n.y-=h*p}const E=1-x/t;o.lineWidth=E/2,o.strokeStyle=`rgba(0,0,0,${Math.min(1,E+.2)})`,o.beginPath(),o.moveTo(n.x,n.y),o.lineTo(e.x,e.y),o.stroke()}function S(n){const e=Math.min((n-(y??n))/16.666666666666668,2);y=n,o.clearRect(0,0,innerWidth,innerHeight),u.forEach((t,s)=>{t.x+=t.vx*e,t.y+=t.vy*e,(t.x>innerWidth||t.x<0)&&(t.vx*=-1),(t.y>innerHeight||t.y<0)&&(t.vy*=-1),t.x=Math.max(0,Math.min(innerWidth,t.x)),t.y=Math.max(0,Math.min(innerHeight,t.y)),o.fillRect(t.x-.5,t.y-.5,1,1);for(let r=s+1;r<u.length;r++)w(t,u[r],6e3,e);d&&w(t,d,2e4,e)}),c.clearRect(0,0,innerWidth,innerHeight),l=l.filter(t=>t.y<innerHeight&&t.x>=0&&t.x<=innerWidth);for(const t of l)t.x+=t.vx*e,t.y+=t.vy*e,t.vy+=.3*e,c.fillStyle=t.color,c.beginPath(),c.arc(t.x,t.y,2,0,2*Math.PI),c.fill();m=requestAnimationFrame(S)}function g(){if(f?.abort(),cancelAnimationFrame(m),d=null,y=null,l=[],!v.matches||document.hidden){a.width=i.width=1;return}M(),f=new AbortController;const n={signal:f.signal,passive:!0};window.addEventListener("resize",M,n),window.addEventListener("pointermove",e=>{e.pointerType==="mouse"&&(d={x:e.clientX,y:e.clientY})},n),window.addEventListener("pointerout",e=>{e.relatedTarget||(d=null)},n),window.addEventListener("blur",()=>{d=null},n),window.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")for(let t=0;t<10;t++){const s=Math.PI+Math.random()*2-1,r=1+Math.random()*5,h="#"+Array.from({length:6},()=>(8+Math.floor(Math.random()*8)).toString(16)).join("");l.push({x:e.clientX,y:e.clientY,vx:Math.sin(s)*r,vy:Math.cos(s)*r,color:h})}},n),m=requestAnimationFrame(S)}v.addEventListener("change",g),document.addEventListener("visibilitychange",g),g()}b(document.querySelector(".cursor-dust"),document.querySelector(".click-burst"));</script> </body> </html> <script type="module">class g extends HTMLElement{connectedCallback(){const o=this.querySelector(".toc-links"),s=Array.from(o.querySelectorAll("a")),r=s.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));let c=-1,i=0;const p=()=>{i=0;const a=parseFloat(getComputedStyle(r[0]).scrollMarginTop)+2;let l=0,d=r.length;for(;l<d;){const u=Math.floor((l+d)/2);r[u].getBoundingClientRect().top<=a?l=u+1:d=u}const m=Math.max(0,l-1);if(m===c)return;s[c]?.removeAttribute("aria-current"),c=m;const h=s[m];h.setAttribute("aria-current","location");const e=h.getBoundingClientRect(),t=o.getBoundingClientRect();e.top<t.top?o.scrollTop+=e.top-t.top:e.bottom>t.bottom&&(o.scrollTop+=e.bottom-t.bottom),e.left<t.left?o.scrollLeft+=e.left-t.left:e.right>t.right&&(o.scrollLeft+=e.right-t.right)},n=()=>{i||(i=requestAnimationFrame(p))};window.addEventListener("scroll",n,{passive:!0}),window.addEventListener("resize",n);const f=new ResizeObserver(n);f.observe(this.parentElement),n(),this.cleanup=()=>{cancelAnimationFrame(i),f.disconnect(),window.removeEventListener("scroll",n),window.removeEventListener("resize",n)}}disconnectedCallback(){this.cleanup?.()}}customElements.define("article-outline",g);</script>

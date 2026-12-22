@@ -1,0 +1,1300 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/folio-assets/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Wolf 的个人主页，摄影、文字与开源项目。"><title>Note-DBS · Wolf’s void</title><link rel="icon" href="/folio/icon.svg"><link rel="stylesheet" href="/folio/site.css"><link rel="stylesheet" href="/folio-assets/index.DeqlCY30.css"></head> <body class="portfolio inside-page"> <a class="skip" href="#main">
+跳到正文
+</a> <header class="mast wrap"> <a href="/" class="brand" aria-label="Wolf's void 首页"> <i aria-hidden="true">W</i> Wolf's void
+</a> <time class="mast-time" aria-label="本地时间"></time> </header> <main id="main" class="wrap"> <div class="inside-grid"> <aside class="dock"> <nav class="platform-links" aria-label="我的平台" data-astro-cid-srafodzh> <a href="https://www.xiaohongshu.com/user/profile/649a5fe20000000010036f31" data-brand="xiaohongshu" title="在小红书看摄影" aria-label="在小红书看摄影" data-astro-cid-srafodzh> <img src="/folio/marks/xiaohongshu.svg" alt="小红书" data-astro-cid-srafodzh> </a><a href="https://blog.csdn.net/qq_39480177" data-brand="csdn" title="在 CSDN 读博客" aria-label="在 CSDN 读博客" data-astro-cid-srafodzh> <img src="/folio/marks/csdn.svg" alt="CSDN" data-astro-cid-srafodzh> </a><a href="https://github.com/wolfvoid" data-brand="github" title="在 GitHub 看项目" aria-label="在 GitHub 看项目" data-astro-cid-srafodzh> <img src="/folio/marks/github.svg" alt="GitHub" data-astro-cid-srafodzh> </a><a href="https://space.bilibili.com/364744389" data-brand="bilibili" title="在 B 站看生活动态" aria-label="在 B 站看生活动态" data-astro-cid-srafodzh> <img src="/folio/marks/bilibili.svg" alt="哔哩哔哩" data-astro-cid-srafodzh> </a> </nav>  <nav class="local-links" aria-label="站内导航"> <a href="/">首页</a><a href="/journal/">手记</a><a href="/friends/">友链</a><a href="/guestbook/">私信</a> </nav> </aside> <div class="inside-content">  <div class="article-layout with-toc"> <article-outline class="article-toc"> <nav aria-label="文章目录"> <strong>目录</strong> <div class="toc-links"> <a href="#section-数据库系统-笔记" style="--indent:0">数据库系统-笔记</a><a href="#section-第一篇-基础篇" style="--indent:0">第一篇 基础篇</a><a href="#section-1-绪论" style="--indent:1">1 绪论</a><a href="#section-1-1数据库系统概述" style="--indent:2">1.1数据库系统概述</a><a href="#section-1-2数据模型" style="--indent:2">1.2数据模型</a><a href="#section-1-3数据库系统的结构-三级模式结构" style="--indent:2">1.3数据库系统的结构(三级模式结构)</a><a href="#section-1-4数据库系统的组成" style="--indent:2">1.4数据库系统的组成</a><a href="#section-1-5总结" style="--indent:2">1.5总结</a><a href="#section-2-关系数据库" style="--indent:1">2 关系数据库</a><a href="#section-2-1关系" style="--indent:2">2.1关系</a><a href="#section-2-1-1关系" style="--indent:3">2.1.1关系</a><a href="#section-2-1-2关系模式" style="--indent:3">2.1.2关系模式</a><a href="#section-2-2关系操作" style="--indent:2">2.2关系操作</a><a href="#section-2-2-1基本的关系操作" style="--indent:3">2.2.1基本的关系操作</a><a href="#section-2-2-2关系数据语言的分类" style="--indent:3">2.2.2关系数据语言的分类</a><a href="#section-2-3关系完整性" style="--indent:2">2.3关系完整性</a><a href="#section-2-4关系代数" style="--indent:2">★2.4关系代数</a><a href="#section-2-4-1传统的集合运算" style="--indent:3">2.4.1传统的集合运算</a><a href="#section-2-4-2专门的关系运算" style="--indent:3">2.4.2专门的关系运算</a><a href="#section-3-关系数据库标准语言-sql" style="--indent:1">3 关系数据库标准语言 SQL</a><a href="#section-3-1-sql概述" style="--indent:2">3.1 SQL概述</a><a href="#section-3-2数据定义" style="--indent:2">3.2数据定义</a><a href="#section-3-3数据查询" style="--indent:2">★3.3数据查询</a><a href="#section-3-4数据更新" style="--indent:2">3.4数据更新</a><a href="#section-3-5空值的处理" style="--indent:2">3.5空值的处理</a><a href="#section-3-6视图" style="--indent:2">3.6视图</a><a href="#section-4-数据库安全性" style="--indent:1">4 数据库安全性</a><a href="#section-自主存取控制" style="--indent:2">自主存取控制</a><a href="#section-强制存取控制" style="--indent:2">强制存取控制</a><a href="#section-视图机制" style="--indent:2">视图机制</a><a href="#section-审计" style="--indent:2">审计</a><a href="#section-数据加密-略" style="--indent:2">数据加密（略）</a><a href="#section-其他安全性保护" style="--indent:2">其他安全性保护</a><a href="#section-5-数据库完整性" style="--indent:1">5 数据库完整性</a><a href="#section-5-2-实体完整性" style="--indent:2">5.2 实体完整性</a><a href="#section-5-3-参照完整性" style="--indent:2">5.3 参照完整性</a><a href="#section-5-4-用户定义的完整性" style="--indent:2">5.4 用户定义的完整性</a><a href="#section-5-5-完整性约束命名子句" style="--indent:2">5.5 完整性约束命名子句</a><a href="#section-5-7-触发器" style="--indent:2">5.7 触发器</a><a href="#section-期中考试备考" style="--indent:0">【期中考试备考】</a><a href="#section-第二篇-设计与应用开发篇" style="--indent:0">第二篇 设计与应用开发篇</a><a href="#section-6-关系数据理论" style="--indent:1">★6 关系数据理论</a><a href="#section-6-2-规范化" style="--indent:2">6.2 规范化</a><a href="#section-6-3-数据依赖的公理系统" style="--indent:2">★6.3 数据依赖的公理系统</a><a href="#section-7-数据库设计" style="--indent:1">7 数据库设计</a><a href="#section-7-1-数据库设计概述" style="--indent:2">★7.1 数据库设计概述</a><a href="#section-7-2-需求分析" style="--indent:2">7.2 需求分析</a><a href="#section-7-3-概念结构设计" style="--indent:2">7.3 概念结构设计</a><a href="#section-7-4-逻辑结构设计" style="--indent:2">7.4 逻辑结构设计</a><a href="#section-7-5-物理结构设计" style="--indent:2">7.5 物理结构设计</a><a href="#section-7-6-数据库的实施和维护" style="--indent:2">7.6 数据库的实施和维护</a><a href="#section-不考-8-数据库编程" style="--indent:1">【不考】8 数据库编程</a><a href="#section-8-1-扩展sql功能" style="--indent:2">8.1 扩展SQL功能</a><a href="#section-8-2-过程化sql" style="--indent:2">8.2 过程化SQL</a><a href="#section-8-3-jdbc编程" style="--indent:2">8.3 JDBC编程</a><a href="#section-不考-9-关系数据库存储管理" style="--indent:1">【不考】9 关系数据库存储管理</a><a href="#section-10-关系查询处理和查询优化" style="--indent:1">10 关系查询处理和查询优化</a><a href="#section-10-1-关系数据库管理系统的查询处理" style="--indent:2">10.1 关系数据库管理系统的查询处理</a><a href="#section-10-2-关系数据库管理系统的查询优化" style="--indent:2">10.2 关系数据库管理系统的查询优化</a><a href="#section-10-3-代数优化" style="--indent:2">10.3 代数优化</a><a href="#section-10-4-物理优化" style="--indent:2">10.4 物理优化</a><a href="#section-本章重要简答题" style="--indent:2">★本章重要简答题</a><a href="#section-11-数据库恢复技术" style="--indent:1">11 数据库恢复技术</a><a href="#section-11-1-事务的基本概念" style="--indent:2">11.1 事务的基本概念</a><a href="#section-11-3-故障的种类" style="--indent:2">★11.3 故障的种类</a><a href="#section-11-4-数据库恢复的实现技术" style="--indent:2">11.4 数据库恢复的实现技术</a><a href="#section-11-5-恢复策略" style="--indent:2">★11.5 恢复策略</a><a href="#section-11-6-具有检查点的恢复技术" style="--indent:2">★11.6 具有检查点的恢复技术</a><a href="#section-11-7-数据库镜像-了解" style="--indent:2">11.7 数据库镜像（了解）</a><a href="#section-12-并发控制" style="--indent:1">12 并发控制</a><a href="#section-12-1-并发控制概述" style="--indent:2">12.1 并发控制概述</a><a href="#section-12-2-事务的隔离级别" style="--indent:2">12.2 事务的隔离级别</a><a href="#section-12-3-封锁" style="--indent:2">12.3 封锁</a><a href="#section-12-4-封锁协议" style="--indent:2">12.4 封锁协议</a><a href="#section-12-5-活锁和死锁" style="--indent:2">12.5 活锁和死锁</a><a href="#section-12-6-并发调度的可串行性" style="--indent:2">12.6 并发调度的可串行性</a><a href="#section-12-7-两段锁协议" style="--indent:2">12.7 两段锁协议</a><a href="#section-12-8-封锁的粒度" style="--indent:2">12.8 封锁的粒度</a><a href="#section-期末考试复习" style="--indent:0">【期末考试复习】</a> </div> </nav> </article-outline> <article class="reading"> <a class="back" href="/journal/">← 全部手记</a> <div class="kicker muted">2024-04-27 / Note</div> <h1>Note-DBS</h1> <div class="body"><h1 id="section-数据库系统-笔记">数据库系统-笔记</h1>
+<p>计科210X 甘晴void 202108010XXX</p>
+<p>教材：《数据库系统概论》第6版</p>
+<div class="article-photos" data-columns="1"><img src="/folio/article-media/2024/04/27/Note-DBS/Note-DBS.png.webp" alt="" title="数据库系统笔记" width="734" height="678" loading="lazy" decoding="async"></div><p>（图片来源于网络，侵删)</p>
+<p><strong>【关于版权/保密问题的说明】<br>有关课程教案（涉及人大数据库/清华数据库的部分以及湖南大学数据库课题组）的课件部分，出于版权原因（仅用于校内教学），我已经全部删除，并对之前造成的影响道歉。现在的笔记中不包含所有可能造成版权纠纷以及湖南大学课题组的课件部分。即，笔记中的所有内容为《数据库系统原理》书本上可找到的内容，与我自己的想法的并集，不存在原样直接上传教案的情况。若有其它问题，欢迎相关监管方面在通知群里再戳我，我一定及时修改(qwq)，再次为之前未经允许上传PPT向老师致歉。</strong></p>
+<p>[TOC]</p>
+<h1 id="section-第一篇-基础篇">第一篇 基础篇</h1>
+<h2 id="section-1-绪论">1 绪论</h2>
+<h3 id="section-1-1数据库系统概述">1.1数据库系统概述</h3>
+<p>基本概念：</p>
+<ul>
+<li><p>数据：<strong>描述事物的符号记录</strong>称为数据。数据的含义称为数据的语义，数据与其语义是不可分的。</p>
+</li>
+<li><p>数据库（DB）：<strong>长期存储在计算机内、有组织的、可共享的大量数据的集合</strong>。数据库中的数据按一定的数据模型组织、描述和存储，具有<strong>较小的冗余度</strong>、<strong>较高的数据独立性和易扩展性</strong>，<strong>并可为各种用户共享</strong>。</p>
+</li>
+<li><p>数据库管理系统（DBMS）：数据库管理软件，<strong>计算机的基础软件</strong></p>
+<p>数据定义功能<br>数据组织、存储和管理<br>数据操纵功能<br>数据库的事务管理和运行管理<br>数据库的建立和维护功能<br>其他功能</p>
+</li>
+<li><p>数据库系统（DBS）：由DB,DBMS及其应用开发工具，应用系统和DBA组成的<strong>存储、管理、处理和维护数据的系统</strong></p>
+</li>
+<li><p>DBA数据库管理员</p>
+</li>
+</ul>
+<p>数据库管理技术的产生和发展：</p>
+<p>人工管理阶段 -&gt; 文件系统阶段 -&gt; 数据库系统阶段</p>
+<p>数据库系统阶段的4个优点</p>
+<ul>
+<li>整体数据的<strong>结构化</strong>(与文件系统的本质区别)</li>
+<li>数据的<strong>共享性</strong>强、冗余度低且易于扩充</li>
+<li>数据的<strong>独立性</strong>强（物理独立性，逻辑独立性）</li>
+<li>数据<strong>由数据库管理系统统一管理和控制</strong></li>
+</ul>
+<p>另外还需要提供的功能：</p>
+<ul>
+<li>数据的安全性保护：防止不合法使用造成的数据泄密和破坏。</li>
+<li>数据的完整性检查：控制数据的正确性，有效性和相容性。</li>
+<li>并发控制</li>
+<li>数据库恢复</li>
+</ul>
+<h3 id="section-1-2数据模型">1.2数据模型</h3>
+<p>数据模型：数据库系统的核心和基础。</p>
+<p>数据建模：把现实世界中的具体事物抽象、组织为某一数据库管理系统支持的数据模型。</p>
+<p>概念模型（现实世界抽象为信息世界） -&gt; 数据模型（信息世界转换为机器世界）</p>
+<p>概念模型：</p>
+<ul>
+<li>实体：客观存在并可相互区别的实物称为实体。</li>
+<li>属性：实体所具有的某一特性。</li>
+<li>码(key)：唯一标识实体的属性集称为码。</li>
+<li>实体型：用实体名和属性名集合来抽象和刻画同类实体。例如：学生(学号，姓名，性别，院系)。</li>
+<li>实体集：同一类型实体的集合称为实体集。</li>
+<li>联系：实体之间的联系通常是指不同实体集之间的联系。有一对一，一对多和多对多等多种类型。</li>
+</ul>
+<p>概念模型的表示方法：实体-联系模型（E-R模型）</p>
+<p>数据模型三要素：</p>
+<ul>
+<li>数据结构：描述数据库的组成对象以及对象之间的联系。</li>
+<li>数据操作：对数据库中各种对象的实例允许执行的操作的集合，包括操作及有关的操作规则。</li>
+<li>完整性约束：一组完整性规则。</li>
+</ul>
+<p>层次模型：</p>
+<ul>
+<li>数据库中满足下面两个条件的基本层次联系的集合为层次模型：<ul>
+<li>有且只有一个结点没有双亲结点，称为根结点。</li>
+<li>根以外的其他结点只有一个双亲结点。</li>
+</ul>
+</li>
+<li>【注意：层次模型是一种一对多的联系】</li>
+<li>数据操纵主要为查询，插入，删除，更新。操作要满足层次模型的完整性约束条件。</li>
+<li>层次模型的优点：<ul>
+<li><strong>数据结构简单清晰</strong>。</li>
+<li><strong>查询效率高</strong>(因为联系用有向边表示)。</li>
+<li>提供了良好的<strong>完整性支持</strong>。</li>
+</ul>
+</li>
+<li>【未标着重】层次模型的缺点：<ul>
+<li>现实中很多联系是非层次性的。</li>
+<li>一个结点有多个双亲结点，就只能引入冗余数据，应用程序编写复杂。</li>
+<li>查询子女结点必须通过双亲结点。</li>
+<li>结构严密，层次命令趋于程序化。</li>
+</ul>
+</li>
+</ul>
+<p>网状模型：</p>
+<ul>
+<li>数据库中满足下面两个条件的基本层次联系的集合为网状模型：<ul>
+<li>允许一个以上的结点无双亲。</li>
+<li>一个结点可以有多于一个的双亲。</li>
+</ul>
+</li>
+<li>【注意：层次模型是一种多对多的联系】</li>
+<li>具体的网状数据库系统对数据操纵都加了一些限制，提供了一定的完整性约束。</li>
+<li>网状模型的优点：<ul>
+<li>能够<strong>更为直接的描述现实世界</strong>。</li>
+<li>具有良好的性能，<strong>存储效率较高</strong>。</li>
+</ul>
+</li>
+<li>【未标着重】网状模型的缺点：<ul>
+<li>结构比较复杂，不利于最终用户掌握。</li>
+<li>DDL，DML复杂，并且要嵌入一种高级语言中，不容易掌握和使用。</li>
+<li>记录之间的联系通过存取路径实现，访问数据时必须选择适当的存取路径，用户必须了解系统结构的细节。</li>
+</ul>
+</li>
+</ul>
+<p>关系模型：</p>
+<ul>
+<li>关系模型要求关系必须是规范化的，关系的每一个分量必须是一个不可分的数据项。</li>
+<li>关系模型的优点：<ul>
+<li>建立在严格的<strong>数学概念基础</strong>上。</li>
+<li><strong>概念单一</strong>，</li>
+<li><strong>关系模型存取路径对用户隐蔽</strong>：有更高的数据独立性，更好的安全保密性。（★因此查询需优化）</li>
+</ul>
+</li>
+</ul>
+<h3 id="section-1-3数据库系统的结构-三级模式结构">1.3数据库系统的结构(三级模式结构)</h3>
+<ul>
+<li>模式也称逻辑模式，是数据库中全体数据的逻辑结构和特征的描述。数据库管理系统提供模式数据定义语言(DDL)来严格定义模式。</li>
+<li>模式反映的是数据结构及其联系，而实例反映的是数据库某一时刻的状态。</li>
+<li>三级模式结构：<ul>
+<li>模式：是<strong>所有用户的公共数据视图</strong>。</li>
+<li>外模式：<strong>数据库用户能够看见和使用的局部数据的逻辑结构和特征的描述</strong>，是数据库用户的数据视图，是与某一应用有关的数据的逻辑表示。</li>
+<li>内模式：<strong>数据物理结构和存储方式的描述，是数据在数据库内部的组织方式</strong>。</li>
+</ul>
+</li>
+<li>为了实现以上三个抽象层次的联系和转换，数据库管理系统在三级模式之间提供了两层映像：外模式/模式映像和模式/内模式映像。<ul>
+<li>外模式/模式映像：定义了外模式与模式之间的对应关系。</li>
+<li>模式/内模式映像：定义了数据全局逻辑结构和存储结构之间的关系。</li>
+</ul>
+</li>
+<li>数据库模式即全局逻辑结构是数据库的中心与关键，独立于数据库的其他层次。（设计数据库模式结构时应<strong>首先确定</strong>）</li>
+<li>当模式改变时，修改映像使外模式不变，这保证了数据与程序的<strong>逻辑独立性</strong>。</li>
+<li>当存储结构(内模式)改变时，修改映像使模式保持不变，这保证了数据与程序的<strong>物理独立性</strong>。</li>
+</ul>
+<h3 id="section-1-4数据库系统的组成">1.4数据库系统的组成</h3>
+<ul>
+<li>硬件平台及数据库</li>
+<li>软件</li>
+<li>人员</li>
+</ul>
+<p>人员包括</p>
+<ul>
+<li>数据库管理员：5个职责（书P32）</li>
+<li>系统分析员和数据库设计人员</li>
+<li>应用程序员：编程</li>
+<li>最终用户</li>
+</ul>
+<h3 id="section-1-5总结">1.5总结</h3>
+<p>4个基本概念</p>
+<p>数据模型3要素</p>
+<p>三级模式与两级映射保证逻辑独立性与物理独立性</p>
+<p>数据库系统三级模式结构的优点</p>
+<p>为什么具有数据和结构的独立性</p>
+<h2 id="section-2-关系数据库">2 关系数据库</h2>
+<h3 id="section-2-1关系">2.1关系</h3>
+<h4 id="section-2-1-1关系">2.1.1关系</h4>
+<p>域：域</p>
+<p>笛卡尔积：笛卡尔积（域的运算）、元组、n元组、分量（元组中的每一个值）、基数 （一个域允许的不同取值个数）</p>
+<p>关系：</p>
+<ul>
+<li>关系（一些域的笛卡尔积的子集即为这些域的关系，抽取有意义的子集），记作R(……)、</li>
+<li>关系的目/度n（运算的笛卡尔积的个数，即关系表的特征列个数）、</li>
+<li>属性（n目关系必有n个属性）、</li>
+</ul>
+<p>三类关系</p>
+<p>基本关系（基本表/基表）【实际存在】有6条性质（列同质、不同元组码不能相同、不同列可出自同一域、列可换顺序、行可换顺序、分量取原子值，即不能表中有表）</p>
+<p>查询表【针对查询结果的临时表，实际存在】</p>
+<p>视图表【虚表】</p>
+<h4 id="section-2-1-2关系模式">2.1.2关系模式</h4>
+<p>R(A1,A2,A3,)</p>
+<ul>
+<li>候选码、主码、全码、主属性、非主属性（非码属性）</li>
+</ul>
+<p>关系数据库：关系数据库模式：关系数据库的“型”</p>
+<p>关系模型的存储结构：RDBMS</p>
+<h3 id="section-2-2关系操作">2.2关系操作</h3>
+<h4 id="section-2-2-1基本的关系操作">2.2.1基本的关系操作</h4>
+<ul>
+<li>查询操作</li>
+<li>数据更新操作</li>
+</ul>
+<h4 id="section-2-2-2关系数据语言的分类">2.2.2关系数据语言的分类</h4>
+<ul>
+<li>关系代数语言</li>
+<li>关系演算语言（不要求）</li>
+<li>结构化查询语言（Structured Query Language, SQL）</li>
+</ul>
+<p>关系完备性：一个关系数据语言能够表示关系代数可以表示的查询</p>
+<h3 id="section-2-3关系完整性">2.3关系完整性</h3>
+<p>包括</p>
+<ul>
+<li>实体完整性（主属性不取空值不得重复）</li>
+<li>参照完整性（注意外码的定义：不是参照关系的码但是被参照关系的主码）（外码可以取空值或被参考关系中已经存在的值）</li>
+<li>用户定义的完整性（用户可以自己定义：唯一约束、主键约束、自增长约束、默认值约束、检查约束）</li>
+</ul>
+<h3 id="section-2-4关系代数">★2.4关系代数</h3>
+<h4 id="section-2-4-1传统的集合运算">2.4.1传统的集合运算</h4>
+<p>并、差、交、笛卡尔积</p>
+<p>常考：R∩S=R-(R-S)</p>
+<h4 id="section-2-4-2专门的关系运算">2.4.2专门的关系运算</h4>
+<p>基础记号：</p>
+<ul>
+<li>关系R、t∈R（t是关系R的一个元组）、t[Ai]（元组t中相应于属性Ai的一个分量）</li>
+<li>t[A]=（t[Ai1]，t[Ai2]，t[Ai3]，……，t[Aik]）（元组t中相应于属性Ai的一个分量）</li>
+<li>元组的连接/串接（就是把列连起来）</li>
+<li>象集（关系R(X,Z)，对所有列ABCD……,以A=a，B=b（即X=x）这样的条件筛选满足的元组，筛选结果中非列AB的列属性构成的组合即为x在Z上的象集）</li>
+</ul>
+<p>专门关系：</p>
+<ul>
+<li>选择（σ）：（根据逻辑表达式来筛选有效元组）【注意比较运算符的不等于是&lt;&gt;】</li>
+<li>投影（Π）：（只关注属性列，筛选出某些属性列并去除重复的元组）</li>
+<li>连接（⋈）：对两个关系R、S，从笛卡尔积中抽取满足条件的元组（特殊的连接：θ取“=”为等值连接、自然连接）</li>
+<li>等值连接：抽取R中A列与S中B列相等的元组</li>
+<li>自然连接：进行比较的列必需是同名的属性列，可能造成悬浮问题</li>
+<li>悬浮元组、外连接、左外连接（只保留左边关系的悬浮元组）、右外连接（只保留右边关系的悬浮元组）</li>
+<li>除运算（÷）：（除集合）对于公共属性列的投影，（被除集合）中谁的（象集）完全包含它，谁就需要被纳入结果。</li>
+<li>【÷运算可以用来做筛选：例如由SC表÷Course表可得到选修所有课程学生的名单】</li>
+</ul>
+<p>经过有限次复合得到的表达式称为 关系代数表达式</p>
+<p>如何使用五种基本运算来表达专门关系？是一个重要的问题</p>
+<blockquote>
+<p><strong>【知识框架总结因为版权问题不能放在这里】</strong></p>
+</blockquote>
+<h2 id="section-3-关系数据库标准语言-sql">3 关系数据库标准语言 SQL</h2>
+<h3 id="section-3-1-sql概述">3.1 SQL概述</h3>
+<p>▲特点</p>
+<ul>
+<li>功能综合且风格统一</li>
+<li>数据操纵高度非过程化（只要提出做什么就可以）</li>
+<li>面向集合的操作方式</li>
+<li>以统一的语法结构提供多种使用方式（独立语言/嵌入式语言）</li>
+<li>语言简洁且易学易用</li>
+</ul>
+<h3 id="section-3-2数据定义">3.2数据定义</h3>
+<p>模式的定义与删除</p>
+<pre><code>#定义模式
+create schema [模式名] authorization &lt;用户名&gt;;
+#删除模式
+drop schema &lt;模式名&gt;&lt;cascade|restrict&gt;				//级联与限制必须二选一（CASADE会删除所有，而若该模式内有东西，RESTRICT会拒绝删除）
+</code></pre>
+<p>基本表的定义、删除与修改</p>
+<pre><code>#基本表的定义
+create table &lt;表名&gt;(&lt;列名&gt;&lt;数据类型&gt;[列级完整性约束]
+                  ……
+                  [,&lt;表级完整性约束&gt;]);
+
+#一些表级完整性约束
+PRIMARY KEY(Sno,Cno);
+FOREIGN KEY(Sno) REFERENCES Student(Sno);
+
+列级完整性/表级完整性
+#基本表的修改
+ALTER TABLE &lt;表名&gt;
+	[ADD [COLUMN] &lt;新列名&gt;&lt;数据类型&gt;[完整性约束]]
+	[ADD &lt;表级完整性约束&gt;]
+	[DROP [column] &lt;列名&gt; [cascade|restrict]]
+	[DROP constraint &lt;完整性约束名&gt; [restrict|cascade]]
+	[RENAME COLUMN &lt;列名&gt; to &lt;新列名&gt;]
+	[ALTER COLUMN &lt;列名&gt; TYPE &lt;数据类型&gt;]
+
+#基本表的删除
+DROP TABLE &lt;表名&gt; [restrict|cascade]  #▲注意区别，默认RESTRICT
+</code></pre>
+<p>模式与基本表</p>
+<pre><code>#基本表属于某一个特定的模式，下面是创建特定模式下基本表的方法。
+
+#可以在指定模式下创建基本表
+CREATE TABLE "SC-C-SC".Student（……）
+
+#可以设定模式然后创建基本表
+SHOW SEARCH_PATH;#可以查看当前搜索路径
+SET SEARCH_PATH TO "SC-C-SC",PUBLIC;#设置当前模式
+#之后再创建基本表
+</code></pre>
+<p>课本示例</p>
+<pre><code>#课本示例
+/*建立一个学生表*/
+CREATE TABLE Student(
+	Sno CHAR(9)PRIMARY KEY,
+    Sname CHAR(20)UNIQUE,
+    Ssex CHAR(2),
+    Sage SMALLINT,
+    Sdept CHAR(20)
+);
+/*建立一个课程表*/
+CREATE TABLE Course(
+	Cno CHAR(4) PRIMARY KEY,
+    Cname CHAR(40) NOT NULL,
+    Cpno CHAR(4),
+    Ccredit SMALLINT,
+    /*表级完整性约束条件*/
+    FOREIGN KEY (Cpno) REFERENCES Course(Cno)
+);
+/*建立学生选课表SC*/
+CREATE TABLE SC(
+	Sno CHAR(9),
+    Cno CHAR(4),
+    Grade SMALLINT,
+    PRIMARY KEY(Sno,Cno),
+    FOREIGN KEY(Sno) REFERENCES Student(Sno),
+    FOREIGN KEY(Cno) REFERENCES Cource(Cno)
+);
+</code></pre>
+<p>数据类型</p>
+<p>P75</p>
+<p>索引的建立与删除</p>
+<p>建立索引：加快查询速度</p>
+<p>索引是关系数据库管理系统的内部实现技术，属于<strong>内模式</strong>的范畴。</p>
+<pre><code>#索引的建立
+CREATE [unique][cluster]index &lt;索引名&gt;
+on &lt;表名&gt;(&lt;列名&gt;[&lt;次序&gt;],……)
+#索引的修改
+ALTER index &lt;旧索引名&gt; rename to &lt;新索引名&gt;
+#索引的删除
+DROP index &lt;索引名&gt;
+
+#e.g.
+CREATE UNIQUE INDEX Stusno ON Student(Sno);
+CREATE UNIQUE INDEX Cousno ON Cource(Cno);
+CREATE UNIQUE INDEX SCno ON SC(Sno ASC,Cno DESC);
+</code></pre>
+<p>数据字典（记录数据定义）</p>
+<h3 id="section-3-3数据查询">★3.3数据查询</h3>
+<pre><code>SELECT [all|distinct]&lt;目标列表达式&gt;[别名][,&lt;目标列表达式&gt;[别名]]……
+FROM &lt;&gt; 
+[WHERE&lt;条件表达式&gt;]
+[GROUP BY &lt;某个列名&gt; [having &lt;条件表达式&gt;]]
+[ORDER BY &lt;某个列名&gt; [asc|desc]]
+[limit &lt;行数1&gt;[offset &lt;行数2&gt;]]
+</code></pre>
+<p>3.3.1单表查询</p>
+<pre><code>#选择表中的若干列（投影操作）
+SELECT Sno FROM Student;
+
+#选择表中的若干组（选择操作）
+SELECT DISTINCT Sno FROM Student;
+#比较大小
+WHERE = &gt; &lt; &lt;&gt;  != !&gt; !&lt;
+#确定范围
+SELECT Sno FROM Student WHERE Sage BETWEEN 20 AND 21;
+SELECT Sno FROM Student WHERE Sage NOT BETWEEN 20 AND 21;
+#确定集合
+IN | NOT IN
+#字符匹配
+% #任意长度字符串
+_ #任意单个字符
+WHERE Sname LIKE '__寅';
+WHERE Sname NOT LIKE '%寅';
+#涉及到含有通配符，可以后跟ESCAPE'\'进行转义
+#WHERE Sname NOT LIKE '%寅\_' ESCAPE '\';
+#涉及空值的查询
+WHERE GRADE IS NULL
+WHERE GRADE IS NOT NULL
+#多重条件查询
+AND OR 括号
+
+#ORDER BY子句
+ORDER BY grade DESC | ASC #（排序操作）允许第二关键字
+#查询结果排序，不影响原表
+
+#聚集函数（数理统计）
+#不能用作WHERE子句条件表达式
+#只能作为SELECT子句和GROUP BY子句的HAVING短语
+COUNT(*)
+COUNT([ DISTINCT | ALL ]&lt;列名&gt;)
+支持 sum avg max min 
+#e.g.
+SELECT COUNT(DISTINCT Sno) From SC;
+
+#GROUP BY子句（分组筛选）★★★
+GROUP BY
+SELECT Sno FROM SC GROUP BY Sno HAVING COUNT(*) &gt; 10;
+
+#Limit子句（只选择前多少个子句，常与ORDER BY连用）
+LIMIT 10 OFFSET 5 #显示10个忽略前5个
+</code></pre>
+<p>3.3.2连接查询</p>
+<pre><code># 自然连接查询 复合条件连接查询
+SELECT student.sno,sname
+FROM student,sc
+WHERE student.sno=sc.sno AND
+	sc.cno='2' AND sc.grade&gt;90;
+# 自身连接，需要为表起别名
+#e.g. 间接先修课（先修课的先修课）
+SELECT first.cno,seconde.cpno
+FROM course first,course second
+WHERE first.cpno=second.cno;
+# 外连接，把表中的悬浮元组保存在结果关系中
+SELECT student.sno,sname,ssex,sage,sdept,cno,grade
+FROM student LEFT OUTER JOIN sc ON (student.sno=sc.sno);
+# 多表连接和以上类似
+</code></pre>
+<p>3.3.3嵌套查询</p>
+<p>查询块：一个select-from-where</p>
+<p>嵌套查询，外层查询（父查询），内层查询（子查询）</p>
+<p>【子查询不能用order by】</p>
+<p>any,all,</p>
+<p>exist谓词：只返回逻辑真假<br>存在量词与全称量词</p>
+<pre><code>  # 不相关子查询
+SELECT name
+FROM student
+WHERE dept IN
+	(
+        SELECT dept 
+        FROM student
+        WHERE name='刘晨'
+    );
+# 相关子查询
+SELECT sno,cno
+FROM SC x
+WHERE Grade &gt;= (
+    			SELECT AVG(Grade)
+               	FROM SC y
+    			WHERE y.sno=x.sno
+               );
+# ANY(SOME)/ALL
+SELECT name,age
+FROM student
+WHERE age&lt;ALL
+	(
+        SELECT age
+        FROM student
+        WHERE dept='CS'
+    )
+    AND dept!='CS';
+# EXIST
+SELECT name 
+FROM student
+WHERE EXISTS
+	(
+    	SELECT *
+        FROM SC
+        WHERE sno=student.sno AND cno='1'
+    );
+</code></pre>
+<p>★全称量词的转换</p>
+<p>看书</p>
+<p>★逻辑蕴含的转换</p>
+<p>看书和作业例题</p>
+<p>3.3.4集合查询（了解即可）</p>
+<pre><code># UNION
+SELECT * 
+FROM student
+WHERE dept='CS'
+UNION (UNION ALL)
+SELECT *
+FROM student
+WHERE age&lt;=19;
+
+# INTERSECT
+SELECT * 
+FROM student
+WHERE dept='CS'
+INTERSECT
+SELECT *
+FROM student
+WHERE age&lt;=19;
+
+# EXCEPT
+SELECT * 
+FROM student
+WHERE dept='CS'
+EXCEPT
+SELECT *
+FROM student
+WHERE age&lt;=19;
+</code></pre>
+<p>3.3.5基于派生表的查询</p>
+<pre><code>SELECT Sno,Cno
+FROM SC,(SELECT Sno,Avg(Grade) FROM SC GROUP BY Sno)
+	AS Avg_SC(Avg_sno,Avg_grade)
+WHERE SC.Sno = Avg_SC.Avg_sno AND SC.Grade &gt;= Avg_SC.Avg_grade;
+</code></pre>
+<h3 id="section-3-4数据更新">3.4数据更新</h3>
+<p>3.4.1插入数据</p>
+<pre><code>插入一个元组
+INSERT INTO &lt;表名&gt; [(&lt;属性列1&gt;,&lt;属性列2&gt;，……)]		#如果与原表一致则可以省略
+VALUES (&lt;常量1&gt;,&lt;常量2&gt;，……);
+
+插入子查询结果
+insert into &lt;表名&gt; [(&lt;属性列1&gt;,&lt;属性列2&gt;，……)]
+子查询;
+
+#e.g.
+# 插入元组
+INSERT INTO student(sno,sname,ssex,sdept,sage)				#可以不指出属性名，但VALUE要保持顺序
+VALUES('201215128','陈东','男','IS',18);			  #未给出的列将自动赋空值
+# 插入子查询结果
+CREATE TABLE DEPT_AGE
+	(SDEPT CHAR(15)
+     AVG_AGE SMALLINT);
+INSERT DEPT_AGE(SDEPT,AVG_AGE)
+SELECT SDEPT,AVG(SAGE)
+FROM STUDENT
+GROUP BY SDEPT;
+</code></pre>
+<p>3.4.2修改数据</p>
+<pre><code>update &lt;表名&gt;
+set &lt;列名&gt;=&lt;表达式&gt;,&lt;列名&gt;=&lt;表达式&gt;……
+[where &lt;条件&gt;];
+
+# 修改一个元组的值
+UPDATE student
+SET sage=22
+WHERE sno='201215121';
+# 修改多个元组的值
+UPDATE student
+SET sage=sage+1;
+# 带子查询的修改语句
+UPDATE SC
+SET grade=0
+WHERE sno IN
+	(SELECT sno
+     FROM student
+     WHERE sdept='CS');
+</code></pre>
+<p>3.4.3删除数据</p>
+<pre><code>delete from &lt;表名&gt;
+[where &lt;条件&gt;];
+</code></pre>
+<h3 id="section-3-5空值的处理">3.5空值的处理</h3>
+<pre><code>空值与另一个值的算数运算结果为空值
+空值与另一个值的比较运算结果为UNKNOWN，不参与/影响是非判定
+</code></pre>
+<h3 id="section-3-6视图">3.6视图</h3>
+<pre><code>CREATE VIEW &lt;视图名&gt;[(&lt;列名1&gt;,&lt;列名2&gt;，……)]
+as &lt;子查询&gt;	#子查询可以嵌套，此时称建立在多个基本表上
+[with check option];	#加上该句之后插入值时会自动检查是否符合子查询的要求，若不满足则拒绝
+DROP VIEW &lt;视图名&gt; [CASCADE]
+
+UPDATE SET WHERE
+INSERT INTO VALUES
+DELETE FROM WHERE
+</code></pre>
+<ul>
+<li>执行CREATE VIEW 语句时指示把视图的定义存入数据字典，不执行SELECT语句，只有在对视图查询时，才按视图的定义从基本表中将数据查出。</li>
+<li>行列子集视图：从单个基本表导出，并且只是丢掉了某些行或列，但保留了主码。（一般是可更新的）</li>
+<li>带表达式的视图：带虚拟列的视图。</li>
+<li>视图消解：首先进行有效性检查，检查查询中涉及的视图等是否存在。若存在，则从数据字典中取出视图的定义，把定义中的子查询和用户的子查询结合起来，转换成等价的对基本表的查询，然后再执行修正了的查询</li>
+</ul>
+<p>★视图的作用：</p>
+<ul>
+<li>视图能够对机密数据提供<strong>安全保护</strong></li>
+<li>视图<strong>对重构数据库提供了一定程度的逻辑独立性</strong></li>
+<li>视图能够<strong>简化用户操作</strong></li>
+<li>视图使用户能以<strong>多种角度看待同一数据</strong></li>
+</ul>
+<h2 id="section-4-数据库安全性">4 数据库安全性</h2>
+<p>数据库安全性是指<strong>保护数据库</strong>，以防<strong>不合法使用</strong>所造成的数巨泄露、篡改或破坏。</p>
+<p>★数据库的安全性保护数据<strong>防止恶意的破坏和非法的存取</strong></p>
+<p>不安全因素：</p>
+<ul>
+<li>非授权用户对数据库的恶意存取和破坏</li>
+<li>重要或敏感的数据被泄露</li>
+<li>安全环境的脆弱性</li>
+</ul>
+<p>安全标准：TCSEC：A1,B3,B2,B1,C2,C1,D</p>
+<p>CC</p>
+<p>用户身份鉴别：静态口令鉴别，动态口令鉴别，生物特征鉴别，智能卡鉴别，入侵检测</p>
+<p>存取控制：自主存取控制DAC（C2级），强制存取控制MAC（B1级）</p>
+<h3 id="section-自主存取控制">自主存取控制</h3>
+<p>自主存取控制的缺点是可能存在数据无意识的泄露。因为数据本身并无安全性标记。</p>
+<p>授权（grant）</p>
+<pre><code>GRANT &lt;权限1&gt;,&lt;权限2&gt;……		#全部，用all priviliges
+ON &lt;对象类型&gt;&lt;对象名&gt;,&lt;对象类型2&gt;&lt;对象名2&gt;……
+TO &lt;用户1&gt;,&lt;用户2&gt;……		#全部，用public
+[with grant option]		#是否允许授权传播
+#注意不得循环授权
+</code></pre>
+<p>收回（revoke）</p>
+<pre><code>revoke &lt;权限1&gt;,&lt;权限2&gt;……		
+on &lt;对象类型&gt;&lt;对象名&gt;,&lt;对象类型2&gt;&lt;对象名2&gt;……
+from &lt;用户1&gt;,&lt;用户2&gt;……[cascade | restrict]
+</code></pre>
+<p>创建数据库权限</p>
+<pre><code>create user &lt;username&gt; [with] [superuser | createdb] | password 'password';
+</code></pre>
+<p>数据库角色</p>
+<pre><code>create role &lt;角色名&gt;			#创建角色
+grant &lt;权限&gt; on &lt;对象类型&gt;&lt;对象名&gt; to &lt;角色&gt;		#角色授权
+grant &lt;角色&gt; to &lt;角色/用户&gt; [with admin option] #角色授予其他角色/用户，with admin option是否允许传播
+revoke &lt;权限&gt; on &lt;对象类型&gt;&lt;对象名&gt; from &lt;角色&gt;	#角色授权收回
+</code></pre>
+<h3 id="section-强制存取控制">强制存取控制</h3>
+<p>强制存取控制是对数据本身进行密级标记，无论数据如何复制，标记与数据是一个不可分的整体。</p>
+<p>同时检查DAC和MAC</p>
+<p>每个数据库对象被标以一定的密级，每一个用户被授予某一个级别的许可证。对于任意一个对象，只有具有合法许可证的用户才可以存取。主体对客体的存取必须遵循以下规则：</p>
+<ul>
+<li>主体许可证级别大于或等于客体密级时，才能读取客体</li>
+<li>主体许可证级别小于或等于客体密级时，才能写客体</li>
+</ul>
+<p>第二条是为了防止高许可证级别的主体恶意降低高密级客体导致数据泄露。</p>
+<h3 id="section-视图机制">视图机制</h3>
+<p>与授权机制结合</p>
+<h3 id="section-审计">审计</h3>
+<p>审计功能<strong>把用户对数据库的所有操作记录下来放入审计日志</strong>。</p>
+<p>审计员可以通过审计日志监控数据库行为，找到非法存取数据的人，时间和内容等。审计机制提供了一种事后安全检查的机制。</p>
+<p>DDL,DML,DCL分别是什么</p>
+<pre><code>show audit_trail
+set audit_trail to on
+audit alert,update on xxx by access	#对xxx进行审计
+noaudit alert,update on xxx		#取消对xxx进行审计
+</code></pre>
+<h3 id="section-数据加密-略">数据加密（略）</h3>
+<p>存储加密，传输加密</p>
+<h3 id="section-其他安全性保护">其他安全性保护</h3>
+<p>推理控制，隐蔽信道，数据隐私，“三权分立”的安全管理机制</p>
+<h2 id="section-5-数据库完整性">5 数据库完整性</h2>
+<p>★数据库的完整性防范对象：<strong>不合语义、不正确的数据</strong>，防止它们进入数据库。</p>
+<p>数据库数据的<strong>正确性</strong>和<strong>相容性</strong></p>
+<p>据库管理系统必须能够实现以下功能：</p>
+<ul>
+<li>提供<strong>定义完整性约束</strong>的机制</li>
+<li>提供<strong>检查完整性约束</strong>的方法</li>
+<li>提供完整性的<strong>违约处理</strong>办法</li>
+</ul>
+<h3 id="section-5-2-实体完整性">5.2 实体完整性</h3>
+<p>PRIMARY KEY 主码</p>
+<p>检查主码值是否唯一，检查主码的各个属性是否为空，否则拒绝修改</p>
+<h3 id="section-5-3-参照完整性">5.3 参照完整性</h3>
+<p>FOREIGN KEY 外码</p>
+<p>对被参照表和参照表进行修改时可能出现问题</p>
+<p>违约处理策略：（一般采用默认，如果需要其他，则在创建参照表时显式说明）</p>
+<ul>
+<li>拒绝执行（默认）</li>
+<li>级联操作</li>
+<li>设置为空值</li>
+</ul>
+<h3 id="section-5-4-用户定义的完整性">5.4 用户定义的完整性</h3>
+<p>属性上的约束（不满足拒绝执行）</p>
+<ul>
+<li>列值非空（NOT NULL）</li>
+<li>列值唯一（UNIQUE）</li>
+<li>检查列值是否满足一个条件表达式（CHECK短语）</li>
+</ul>
+<p>元组上的约束</p>
+<p>违约处理：拒绝执行</p>
+<p>注意如何使用CHECK子句</p>
+<h3 id="section-5-5-完整性约束命名子句">5.5 完整性约束命名子句</h3>
+<p>完整性约束命名子句</p>
+<pre><code>CONSTRAINT &lt;完整性约束名&gt; &lt;完整性约束&gt;
+</code></pre>
+<p>包括NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK等子句</p>
+<p>修改表中的完整性限制</p>
+<pre><code>ALTER TABLE xxxxx
+	DROP CONSTRAINT C1
+	ADD CONSTRAINT C2 NOT NULL
+</code></pre>
+<h3 id="section-5-7-触发器">5.7 触发器</h3>
+<p>事件-条件-动作规则（ECArule）</p>
+<p>类似约束，自动激活，功能更强</p>
+<p>定义触发器</p>
+<pre><code>CREATE TRIGGER &lt;触发器名&gt;
+{BEFORE|AFTER} &lt;触发事件&gt; ON &lt;表名&gt;		#触发事件为INSERT,DELETE,UPDATE以及它们的and,or以及类似UPDATE &lt;触发列,……&gt;具体指明操作列
+REFERENCING NEW|OLD AS &lt;变量&gt;
+FOR EACH {ROW|STATEMENT} 
+[WHEN&lt;触发条件&gt;]
+&lt;触发动作体&gt;
+</code></pre>
+<p>教材举例：</p>
+<pre><code># 将INSERT语句增加的元组数记录到insertlog中
+CREATE TRIGGER Student_Count
+AFTER INSERT ON Student
+REFERENCING
+	NEW TABLE AS DELTA
+FOR EACH STATEMENT
+	INSERT INTO StudentInsertLog(Numbers)
+	SELECT COUNT(*) FROM DELTA;
+# 将分数增加10%的操作添加到一个另一个表SC_U
+CREATE TRIGGER SC_T
+AFTER UPDATE ON SC
+REFERENCING
+	OLDROW AS OldTuple
+	NEWROW AS NewTuple
+FOR EACH ROW
+WHEN (NewTuple.Grade&gt;=1.1*OldTuple.Grade)
+	INSERT INTO SC_U (Sno,Cno,OldGrade,NewGrade)
+	VALUES(OldTuple.Sno,OldTuple.Cno,ldTuple.Grade,NewTuple.Grade);
+# 教授的工资不低于4000，低于4000则改为4000
+CREATE TRIGGER Insert_Or_Update_Sal
+BEFORE INSERT OR UPDATE ON Teacher
+REFERENCING NEW row AS newtuple
+FOR EACH ROW
+BEGIN
+	IF(newtuple.Job=‘教授’) AND newtuple.Sal&lt;4000)
+		THEN newtuple.Sal:=4000;
+	END IF;
+END;
+</code></pre>
+<p>执行触发器（顺序）</p>
+<ul>
+<li>BEFORE触发器</li>
+<li>激活该触发器的SQL语句</li>
+<li>AFTER触发器</li>
+</ul>
+<p>删除触发器</p>
+<pre><code>DROP TRIGGER &lt;触发器名&gt; ON &lt;表名&gt;
+</code></pre>
+<h1 id="section-期中考试备考">【期中考试备考】</h1>
+<p>事务的四个特性：持久性，一致性，原子性，隔离性</p>
+<p>SQL语言具有的功能：数据定义，数据操纵，数据控制</p>
+<p>DML数据操纵语言，DBL数据定义语言</p>
+<h1 id="section-第二篇-设计与应用开发篇">第二篇 设计与应用开发篇</h1>
+<h2 id="section-6-关系数据理论">★6 关系数据理论</h2>
+<h3 id="section-6-2-规范化">6.2 规范化</h3>
+<p>函数依赖：</p>
+<ul>
+<li>X函数确定Y 或 Y函数依赖于X 记作 X→Y</li>
+<li>非平凡的函数依赖/平凡的函数依赖（X→Y但Y⊆X，则是平凡的）</li>
+<li>完全函数依赖/部分函数依赖（X推出Y时X中的各部分是否缺一不可，若X的一部分就可以推出Y，则是部分函数依赖）</li>
+<li>直接函数依赖/传递函数依赖（X→Y,Y不是平凡的,Y不能→X,Y→Z,Z不是平凡的，则X→Z有传递函数依赖）</li>
+</ul>
+<p>（★不考）多值依赖：</p>
+<ul>
+<li>对于关系R(U,F),X+Y+Z=U,若存在(x,y1,z1),(x,y2,z2)时，(x,y1,z2),(x,y2,z1)也同时存在，则多值函数依赖X→→Y。</li>
+<li>理解：x确定时，y1到z的所有映射，y2都需要有。</li>
+<li>若Z=空集，则X→→Y为平凡的多值依赖</li>
+</ul>
+<p>码/键：</p>
+<ul>
+<li>候选码：K-（F）-&gt;U，（U完全函数依赖于K），则K为R的候选码。</li>
+<li>主码：若候选码多于一个，可以指定一个为主码。</li>
+<li>全码：主码就是全部属性时。</li>
+<li>超码：K-（P）-&gt;U，（U部分函数依赖于U），则K为超码。</li>
+<li>外码：R中属性组X不是R的码，但X是另一个关系模式的码，X是R的外码。</li>
+<li>候选码的超集（若存在）一定是超码，候选码的任何真子集一定不是超码</li>
+</ul>
+<p>范式</p>
+<blockquote>
+<p><strong>【范式和规范化因为版权问题不能放图片，我稍微简述一下】</strong></p>
+</blockquote>
+<p>大致就是</p>
+<ul>
+<li>第一范式（1NF）-&gt;第二范式（2NF）-&gt;第三范式（3NF）-&gt;巴斯科德范式（BCNF）-&gt;第四范式（4NF）-&gt;第五范式（5NF）</li>
+<li>第一范式（1NF） 属性值都是不可分的原子值 第一范式（1NF）-&gt;第二范式（2NF） 消除非主属性对键的部分函数依赖</li>
+<li>第二范式（2NF）-&gt;第三范式（3NF） 消除非主属性对键的传递函数依赖 第三范式（3NF）-&gt;巴斯科德范式（BCNF）</li>
+<li>消除主属性对键的部分/传递函数依赖 巴斯科德范式（BCNF）-&gt;第四范式（4NF）消除多值依赖</li>
+<li>第四范式（4NF）-&gt;第五范式（5NF）消除链接依赖</li>
+</ul>
+<p>★不同等级的范式</p>
+<ul>
+<li>1NF（属性值都是不可分的原子值）</li>
+<li>2NF（每一个非主属性完全函数依赖于任何一个候选码）</li>
+<li>3NF（在1NF基础上，R不存在码X属性组Y非主属性Z且Z不是Y的子集，X→Y，Y→Z，Y不能→X）【每一个非主属性不传递依赖于码，不部分依赖于码】</li>
+<li>BCNF（在1NF基础上，X→Y且Y不是X子集，X必含有码，即每一个决定因素必含有码）【不存在任何属性对候选码的传递函数依赖】在3NF基础上消除了主属性对码的部分函数依赖</li>
+<li>（不考）4NF（在1NF基础上，对于R的每个非平凡多值依赖X→→Y且Y不是X的子集，X都含有码）</li>
+</ul>
+<p>（应试）掌握到3NF与BCNF即可，考题问是否能达到3NF</p>
+<h3 id="section-6-3-数据依赖的公理系统">★6.3 数据依赖的公理系统</h3>
+<p>Armstrong公理系统</p>
+<ul>
+<li>A1 自反律：若Y⊆X⊆U，则F逻辑蕴涵X→Y</li>
+<li>A2 增广律：若F逻辑蕴涵X→Y，Z⊆U，则F逻辑蕴涵XZ→YZ</li>
+<li>A3 传递律：若F逻辑蕴涵X→Y,Y→Z，则F逻辑蕴涵X→Z</li>
+</ul>
+<p>根据A1,A2,A3可得以下推理规则</p>
+<ul>
+<li>合并规则：若X→Y,X→Z，则X→YZ</li>
+<li>分解规则：若X→Y,Z⊆Y，则X→Z</li>
+<li>伪传递规则：若X→Y,WY→Z，则WX→Z</li>
+</ul>
+<p>引理：X→A1A2A3A4……Ak &lt;&lt;&lt;充分必要&gt;&gt;&gt; X→Ai成立（1&lt;i&lt;n）</p>
+<p>Armstrong公理系统的有效性&amp;完备性</p>
+<ul>
+<li>有效性：由F出发，根据系统推导出来的每一个函数依赖一定在F+中</li>
+<li>完备性：F+中的每一个函数依赖，必定可以由F触发根据系统推导出来</li>
+</ul>
+<p>函数依赖集的闭包：</p>
+<ul>
+<li>F为U上一组函数依赖，X⊆U，X在F上的闭包={A | X→A能由F根据Armstrong公理系统推导出}</li>
+<li>引理6.2：X,Y⊆U,X→Y能由F根据Armstrong公理系统推导出 &lt;&lt;&lt;充分必要&gt;&gt;&gt; Y⊆X在F上的闭包</li>
+</ul>
+<p>函数依赖集的等价</p>
+<ul>
+<li>引理6.3 【F的闭包=G的闭包】 &lt;&lt;&lt;充要条件&gt;&gt;&gt; 【F的闭包⊆G的闭包】 &amp;&amp; 【G的闭包⊆F的闭包】</li>
+<li>判断是否【F⊆G的闭包】成立：逐一对F中的函数依赖X→Y，判断Y⊆（G+在X中的闭包）是否成立即可。</li>
+</ul>
+<p>★★★大题考察：</p>
+<p>【书P187-189】</p>
+<ul>
+<li>求某个属性组X在F上的闭包（【做法】由X和组成X的元素去做扩散，看能推出哪些元素，自己自然是可以推出自己的）</li>
+<li>判断该属性组X是否为候选码（闭包为全部属性的集合）（【做法】如果推出的元素就是全集，那这就是候选码）</li>
+<li>（书上没有）求解关系的候选码（【思路】分为四类，L,R,LR,N，分别是只在左边出现，只在右边出现，左右都出现，左右都不出现，L和N必定是候选码中的属性，R必定不是，LR可能是）</li>
+<li>判断两个函数依赖集是否等价（【做法】假设对F和G判定，对F中所有的X→Y都做X在G中的闭包，看看Y是不是被包含，然后同理可得G中也是，就能证明是不是等价的）</li>
+<li>计算最小依赖集/最小覆盖（【思路】①将右边拆成单个属性②试图将左边拆成单个属性：若AB→C，若C∈A在F中的闭包，则B冗余（剥夺B，不影响，B多余）③试图删除某个关系：若 A→B，若B∈A在{F删去A→B}的闭包，则该关系冗余（剥夺该关系，该关系的左值仍能推出右值，该关系冗余））</li>
+<li>【具体做法】【图片】</li>
+<li>检验F是否为最小依赖集（计算出来是自己）</li>
+</ul>
+<h2 id="section-7-数据库设计">7 数据库设计</h2>
+<h3 id="section-7-1-数据库设计概述">★7.1 数据库设计概述</h3>
+<p>数据库一般设计过程</p>
+<ul>
+<li><strong>需求分析</strong>阶段：准确<strong>了解与分析用户需求（包括数据与处理）</strong>，需求分析如果不好可能会导致整个数据库重做。</li>
+<li><strong>概念结构设计</strong>阶段：通过对用户需求进行综合、归纳与抽象，<strong>形成一个独立于具体数据库管理系统的概念模型</strong>。</li>
+<li><strong>逻辑结构设计</strong>阶段：将概念结构转换为某个数据库管理系统所支持的<strong>数据模型</strong>，并对其进行<strong>优化</strong>。</li>
+<li><strong>物理结构设计</strong>阶段：为逻辑数据模型选取一个最适合应用环境的<strong>物理结构（包括存储结构和存取方法）</strong>。</li>
+<li><strong>数据库实施</strong>阶段：设计人员运用数据库管理系统提供的数据语言、工具及宿主语言，根据逻辑设计和物理设计的结果建立数据库，编制与调试应用程序，组织数据入库，并进行试运行。</li>
+<li><strong>数据库运行和维护</strong>阶段：在数据库系统运行过程中对其进行评价、调整与修改。</li>
+</ul>
+<h3 id="section-7-2-需求分析">7.2 需求分析</h3>
+<p>数据字典，包括下列5项</p>
+<ul>
+<li>数据项：不可再分的数据单位</li>
+<li>数据结构：反映数据项之间的组合关系。数据结构可由数据项/数据结构混合组成。</li>
+<li>数据流：数据结构在系统内传输的路径</li>
+<li>数据存储：数据结构停留或保存的地方，也是数据流的来源和去向之一。</li>
+<li>处理过程：判定表/判定树</li>
+</ul>
+<h3 id="section-7-3-概念结构设计">7.3 概念结构设计</h3>
+<p>概念模型：①真实充分反映现实世界，②易于理解，③易于更改，④易于向关系模型，网状模型，层次模型等数据模型进行转换。</p>
+<p>E-R模型：</p>
+<p>实体之间的联系：</p>
+<ul>
+<li>两个实体型之间：一对一联系，一对多联系，多对多联系</li>
+<li>两个以上实体型：</li>
+<li>单个实体型内：</li>
+</ul>
+<p>E-R图：</p>
+<ul>
+<li>实体型：矩形</li>
+<li>属性：椭圆形</li>
+<li>联系：菱形</li>
+<li>无向边：需要标注联系的类型(1:1,1:m,m:n等)</li>
+</ul>
+<p>【考试：先画含属性的实体型图，再画一张不含属性但含联系的实体型图】</p>
+<p>用E-R图进行概念结构设计：</p>
+<ul>
+<li>实体与属性划分原则：属性为①不可再分的数据项 ②与别的实体无联系</li>
+</ul>
+<p>E-R图集成：</p>
+<ul>
+<li>自顶向下需求分析，自底向上设计概念结构</li>
+</ul>
+<p>过程：</p>
+<p>（1）合并E-R图，生成初步E-R图</p>
+<ul>
+<li>属性冲突：属性域冲突，属性取值单位冲突</li>
+<li>命名冲突：同名异义，异名同义</li>
+<li>结构冲突：①同一对象在不同应用中具有不同的抽象 ②同一实体在不同子系统的E-R图中包含的属性个数和次序不一致 ③……</li>
+</ul>
+<p>（2）消除不必要的冗余，设计基本E-R图</p>
+<ul>
+<li>分析法：【……不是考察重点，不再展开……】</li>
+<li>规范化理论：【……不是考察重点，不再展开……】</li>
+</ul>
+<h3 id="section-7-4-逻辑结构设计">7.4 逻辑结构设计</h3>
+<p>E-R图向关系模型的转换</p>
+<ul>
+<li>1:1的联系：可以转换为一个独立的关系模式，也可以与任意一端对于的关系模式合并。</li>
+<li>1:n的联系：可以转换为一个独立的关系模式，也可以与n端对应的关系模式合并。</li>
+<li>m:n的联系：转换为一个独立的关系模式。各实体的码组成关系的码或关系码的一部分。</li>
+<li>三个或三个以上实体间的一个多元联系可以转换为一个关系模式</li>
+<li>具有相同码的关系模式可以合并</li>
+</ul>
+<p>数据模型的优化</p>
+<p>以规范化理论为指导：【5条】</p>
+<p>水平分解：把（基本）关系的元组分为若干子集合</p>
+<p>垂直分解：把关系模式R的属性分解为若干子集合</p>
+<h3 id="section-7-5-物理结构设计">7.5 物理结构设计</h3>
+<ul>
+<li>物理结构：主要是存取方法和存取结构</li>
+<li>对物理结构进行评价：时间/空间效率</li>
+</ul>
+<p>数据库物理结构设计的内容和方法</p>
+<p>选择关系模式存取方法</p>
+<p>（1）B+树索引方法的选择</p>
+<ul>
+<li>一个/一组属性经常在查询条件中出现，考虑在这个/这组属性上建立索引</li>
+<li>一个属性经常作为最大值和最小值等聚集函数的参数，考虑在这个属性上建立索引</li>
+<li>一个/一组属性经常在连接操作的连接条件中出现，考虑在这个/这组属性上建立索引。</li>
+</ul>
+<p>维护索引要代价，索引不是越多越好</p>
+<p>（2）哈希索引方法的选择</p>
+<p>①大小可预知且不变，或②关系大小动态改变，但DBMS支持动态哈希索引方法</p>
+<p>（3）聚簇方法的选择</p>
+<p>提高某个属性（组）的查询速度，把这个或这些属性上具有相同值的元组集中存放在连续的物理块。该属性（组）称聚簇码。</p>
+<p>设计候选聚簇【3条，略】</p>
+<p>检查候选聚簇中的关系，取消不必要的关系【3条，略】</p>
+<p>确定数据库的存储结构</p>
+<ul>
+<li>确定数据存放位置</li>
+<li>确定系统配置</li>
+</ul>
+<p>评价数据库的物理结构：存储空间，存取时间，维护代价等</p>
+<p>重组和重构</p>
+<ul>
+<li>数据库重组：不修改原设计的逻辑和物理结构</li>
+<li>数据库重构：部分修改数据库的模式和内模式</li>
+</ul>
+<h3 id="section-7-6-数据库的实施和维护">7.6 数据库的实施和维护</h3>
+<p>数据的载入和应用程序的编码与调试</p>
+<p>数据库的试运行</p>
+<p>数据库的运行和维护</p>
+<ul>
+<li>数据库的转出和恢复</li>
+<li>数据库的安全性/完整性控制</li>
+<li>数据库性能的监督，分析和改造</li>
+<li>数据库的重组与重构：重组（不修改逻辑和物理结构），重构（部分修改数据库的模式和内模式）</li>
+</ul>
+<h2 id="section-不考-8-数据库编程">【不考】8 数据库编程</h2>
+<h3 id="section-8-1-扩展sql功能">8.1 扩展SQL功能</h3>
+<p>with子句</p>
+<p>WITH RECURSIVE 子句</p>
+<p>内置函数</p>
+<p>通过高级语言实现复杂应用</p>
+<h3 id="section-8-2-过程化sql">8.2 过程化SQL</h3>
+<p>过程化SQL的基本结构</p>
+<p>变量/常量定义</p>
+<p>流程控制：条件控制/循环控制/错误处理</p>
+<p>存储过程：创建/执行/修改/删除/优点</p>
+<pre><code># 优点
+运行效率更高，降低了客户机和服务器间的通信量，方便实施企业规则
+</code></pre>
+<p>存储函数（必须指定返回类型）：创建/执行/修改</p>
+<pre><code>CREATE OR REPLACE FUNCTION 函数名
+RETURNS &lt;类型&gt;
+AS &lt;过程化SQL块&gt;
+</code></pre>
+<h3 id="section-8-3-jdbc编程">8.3 JDBC编程</h3>
+<p>Java DataBase Connectivity</p>
+<p>结构：用户应用程序，JDBC驱动程序管理器，数据源</p>
+<p>使用JDBC操纵数据库的工作流程</p>
+<ul>
+<li>加载驱动程序</li>
+<li>建立于数据库的连接</li>
+<li>执行SQL语句</li>
+<li>处理结果集</li>
+<li>释放资源</li>
+</ul>
+<p>【书P263有完整案例】</p>
+<h2 id="section-不考-9-关系数据库存储管理">【不考】9 关系数据库存储管理</h2>
+<p>了解 B+树索引，哈希索引</p>
+<h2 id="section-10-关系查询处理和查询优化">10 关系查询处理和查询优化</h2>
+<h3 id="section-10-1-关系数据库管理系统的查询处理">10.1 关系数据库管理系统的查询处理</h3>
+<p>查询处理步骤：</p>
+<ul>
+<li>查询分析（ 词法+语法），</li>
+<li>查询检查（语义，符号名转换安全性，完整性，这一步生成语法树），</li>
+<li>查询优化（代数优化：关系代数表达式的优化，物理优化：存取路径和底层操作算法的优化，生成查询执行计划），</li>
+<li>查询执行（代码生成器生成具体代码）</li>
+</ul>
+<p>实现查询操作的算法：</p>
+<p>选择操作：</p>
+<ul>
+<li>全表扫描算法</li>
+<li>索引扫描算法</li>
+<li>（选择率大小不同，效率不同，根据结果集来选择，如果结果集比较小，就用索引，否则全表扫描）</li>
+</ul>
+<p>连接操作：</p>
+<ul>
+<li>嵌套循环连接算法（假设内存最大M块，A表先读M-1块，B表先读1块，进行匹配，然后B表下一块，B表读完后，A表再继续下一个M-1块，直至全部结束），</li>
+<li>排序合并连接算法（先对连接属性排序，然后对于同一个A表按顺序读B表，读到B表第一个连接属性不同的就返回A表读下一个），</li>
+<li>索引连接算法（建立连接属性的索引，然后根据索引查找并连接），</li>
+<li>哈希连接算法（划分/创建阶段：以连接属性作为哈希码，把较小的表映射到桶中，试探/连接阶段：另一个表进行散列，然后桶中再进行匹配）</li>
+</ul>
+<h3 id="section-10-2-关系数据库管理系统的查询优化">10.2 关系数据库管理系统的查询优化</h3>
+<p>查询优化：选择有效的策略，求得给定关系表达式的值，使得查询代价较小。</p>
+<p>★一个实例P308【可考计算题】</p>
+<h3 id="section-10-3-代数优化">10.3 代数优化</h3>
+<p>通过对关系代数表达式的等价变换来提高查询效率</p>
+<p>关系代数表达式等价变换规则【书P309-310】</p>
+<p>语法树的启发式优化【5条启发式规则】</p>
+<p>★大题：画语法树，关系代数语法树，优化后的语法树</p>
+<h3 id="section-10-4-物理优化">10.4 物理优化</h3>
+<p>可供选择的方法有</p>
+<ul>
+<li>基于启发式规则的优化</li>
+<li>基于代价估算的优化</li>
+<li>两者结合</li>
+</ul>
+<p>基于启发式规则的优化：</p>
+<p>选择操作的启发式规则：</p>
+<ul>
+<li>小关系：用全表顺序扫描</li>
+<li>大关系：</li>
+<li>【5条】书P313</li>
+</ul>
+<p>连接操作的启发式规则：</p>
+<ul>
+<li>【4条】书P313</li>
+<li>选用嵌套循环连接算法时，选择其中占用块数B较小的表作为外表</li>
+</ul>
+<p>基于代价估算的优化</p>
+<p>【书P314】</p>
+<h3 id="section-本章重要简答题">★本章重要简答题</h3>
+<p>1.试述关系数据库管理系统查询优化的一般准则。</p>
+<p>记忆：选择怎么样？投影怎么样？选择和投影可以怎么样？选择和笛卡尔积可以怎么样？公共子表达式？连接算法？</p>
+<pre><code>（1）尽可能先做选择运算
+（2）投影运算和选择运算应同时进行
+（3）把投影和其前后的双目运算结合起来
+（4）把某些选择与在它前面要执行的笛卡尔积结合起来成为一个连接运算
+（5）找出公共子表达式
+（6）选取合适的连接算法
+</code></pre>
+<p>2.试述关系数据库管理系统查询优化的一般步骤。</p>
+<p>记忆：画语法树，优化，存取路径，查询计划</p>
+<pre><code>（1）把查询转换成某种内部表示，通常用的内部表示是语法树
+（2）利用优化算法，优化语法树
+（3）选择低层的存取路径
+（4）生成查询计划并选择其中代价最小的一种
+</code></pre>
+<h2 id="section-11-数据库恢复技术">11 数据库恢复技术</h2>
+<h3 id="section-11-1-事务的基本概念">11.1 事务的基本概念</h3>
+<p>事务（transaction）：用户定义的一个数据库操作序列，不做或全做，这个工作单位不可分割。</p>
+<p>显式定义事务</p>
+<pre><code>BEGIN TRANSACTION;
+COMMIT;		//正常结束，提交，所有更新写回物理数据库
+ROLLBACK;	//发生错误，回滚，事务中发生的操作全部撤销
+</code></pre>
+<p>★事务的ACID特性</p>
+<ul>
+<li>原子性(atomicity)：事务中的操作要么不做要么全做。</li>
+<li>一致性(consistency)：事务执行的结果必须使数据库从一个一致性状态转移到另一个一致性状态。即完整性。</li>
+<li>隔离性(isolation)：一个事务的执行不能被其它事务干扰。</li>
+<li>持续性(durability)：一个事务一旦提交，它对数据库中数据的改变是永久性的，接下来其它操作或故障不会对它的执行结果造成影响。</li>
+</ul>
+<p>事务ACID遭破坏的可能因素：</p>
+<ul>
+<li>多个事务并行运行，不同事务的操作交叉执行（并发控制机制）</li>
+<li>事务在运行过程中被强行停止（恢复机制）</li>
+</ul>
+<h3 id="section-11-3-故障的种类">★11.3 故障的种类</h3>
+<ul>
+<li>事务内部的故障：事务没有到达预期的终点（COMMIT或显式ROLLBACK）</li>
+<li>系统故障：（软故障）造成系统停止运转，系统要重新启动（尚未完成的数据送入物理数据库，破坏原子性/一致性；内存/缓冲区数据丢失，破坏事务持续性）</li>
+<li>介质故障：（硬故障）外存故障：磁盘损坏，磁头碰撞，瞬间强磁场干扰，破坏硬盘数据的计算机病毒等。</li>
+</ul>
+<h3 id="section-11-4-数据库恢复的实现技术">11.4 数据库恢复的实现技术</h3>
+<ul>
+<li>本质：建立冗余数据</li>
+<li>方法：数据转储（dump）和登记日志文件</li>
+</ul>
+<p>分类：</p>
+<ul>
+<li>事务故障&amp;系统故障：记录事务更新对象旧值和新值（日志文件），回滚未提交的事务（恢复为旧值），重做已提交的事务（更新为新值），（日志logging技术）</li>
+<li>介质故障：重载备份（数据备份backup技术）</li>
+</ul>
+<p>数据转储（数据备份backup技术）</p>
+<ul>
+<li>静态备份：备份开始时处于一致性状态，且没有事务正在进行（优：实现简单；缺：必须等待事务结束，新事务等待备份结束）</li>
+<li>动态备份：备份操作与用户事务并发进行（优：不用等待结束，不会影响新事务进行；缺：仅依靠后备副本无法保证数据有效）</li>
+<li>全量备份</li>
+<li>增量备份</li>
+</ul>
+<p>登记日志文件（日志logging技术）</p>
+<ul>
+<li>Undo日志：先写日志，后写数据，最后写提交标记</li>
+<li>Redo日志：先写日志，再写提交标记，最后写数据</li>
+<li>Undo/Redo日志：先写日志，后写数据</li>
+</ul>
+<p>★为什么要先写日志，后写数据？</p>
+<ul>
+<li>这两者之间可能发生故障，若先写日志后发生故障，恢复时多做一次不必要的Undo操作，不会影响数据库正确性。若先写数据后发生故障，因为没有日志所以无法恢复。</li>
+</ul>
+<h3 id="section-11-5-恢复策略">★11.5 恢复策略</h3>
+<p>事务故障：</p>
+<ul>
+<li>因为只是该事务发生的故障</li>
+<li>反向扫描日志文件，对该事务的更新操作做逆操作，直到读到此事务的开始标记</li>
+</ul>
+<blockquote>
+<p><strong>【因为版权问题以及课件的保密协议这里有2张图片不能放】</strong></p>
+</blockquote>
+<p>系统故障：</p>
+<ul>
+<li>正向扫描日志文件，找出故障发送前已提交的事务（有BEGIN TRANSACTION 和 COMMIT），放入REDO-LIST。找出故障时尚未完成的事务（只有BEGIN TRANSACTION 但无 COMMIT），放入UNDO-LIST。</li>
+<li>对UNDO-LIST中的事务做撤销（反向扫描日志文件，对每个更新操作做逆操作，即“更新前的值”写入数据库）</li>
+<li>对REDO-LIST中的事务做重做（正向扫描日志文件，重新执行日志文件登记操作，即“更新后的值”写入数据库）</li>
+</ul>
+<blockquote>
+<p><strong>【因为版权问题以及课件的保密协议这里有2张图片不能放】</strong></p>
+</blockquote>
+<p>介质故障：</p>
+<ul>
+<li>装入最新数据库后备副本，恢复数据库到最近的一致状态</li>
+<li>装入相应的日志文件副本，重做已完成的事务</li>
+</ul>
+<blockquote>
+<p><strong>【因为版权问题以及课件的保密协议这里有2张图片不能放】</strong></p>
+</blockquote>
+<h3 id="section-11-6-具有检查点的恢复技术">★11.6 具有检查点的恢复技术</h3>
+<p>问题：搜索整个日志很耗时，重新执行浪费大量时间，日志存储代价很大。为了解决这个问题，新增检查点。</p>
+<p>检查点记录{①建立检查点时刻所有正在执行的事务清单 ②这些事务最近一个日志记录的地址}</p>
+<p>重新开始文件：存放各个检查点在日志文件中的地址</p>
+<blockquote>
+<p><strong>【因为版权问题以及课件的保密协议这里有1张图片不能放】</strong></p>
+</blockquote>
+<p>利用检查点恢复的步骤：</p>
+<ul>
+<li>从“重新开始文件”中找到最后一个“检查点记录”的地址，在日志文件中找到最后一个“检查点记录”。</li>
+<li>建立事务队列UNDO-LIST和REDO-LIST，检查点时的ACTIVE-LIST初始放入UNDO-LIST</li>
+<li>正向扫描直至结束：若某任务START，放入UNDO-LIST；若某任务COMMIT，放入REDO-LIST</li>
+<li>对UNDO-LIST中的事务，从结束逆向到最后检查点开始做UNDO，但对于在检查点记录中的ACTIVE事务，要继续回推到该事务的START（总结，UNDO-LIST中的事务都要完整从结束反推回START）</li>
+<li>对REDO-LIST中的事务，从最后检查点开始正向扫描，对每一条做REDO</li>
+</ul>
+<p>具体案例：</p>
+<blockquote>
+<p><strong>【因为版权问题以及课件的保密协议这里有2张图片不能放】</strong></p>
+</blockquote>
+<h3 id="section-11-7-数据库镜像-了解">11.7 数据库镜像（了解）</h3>
+<p>复制主数据库到别的地方，可以同时便利并发操作的读取。</p>
+<h2 id="section-12-并发控制">12 并发控制</h2>
+<p>单处理机系统中，事务的并行执行实际上是这些并发事务的并行操作轮流交叉运行。称为：交叉并发方式。</p>
+<h3 id="section-12-1-并发控制概述">12.1 并发控制概述</h3>
+<p>事务是并发控制的基本单位。目标是保证事务的隔离性和一致性。</p>
+<p>并发操作带来的不一致性主要有：</p>
+<ul>
+<li>丢失修改（T1和T2读入同一数据各自修改，T2的提交破坏了 T1的修改，导致T1的修改被丢失）</li>
+<li>脏读（T1提交的数据被T2读取后又被撤销，此时T2读到的数据就是脏的，即不正确的）</li>
+<li>不可重复读（T1读取数据后，T2对记录中的数据更新，使得T1再次读取时得到与之前不一致的值）</li>
+<li>幻读（T1读取数据后，T2对部分记录插入或删除，使得T1再次读取时发现一些记录小时了或者多出来了）</li>
+</ul>
+<p>并发控制的主要技术：封锁（locking），时间戳（timestamp），乐观方法，多版本并发控制</p>
+<h3 id="section-12-2-事务的隔离级别">12.2 事务的隔离级别</h3>
+<p>由低到高（数据一致性增强，系统代价增高）：</p>
+<ul>
+<li>读未提交：允许一个事务读取另一个未提交事务正在修改的数据（避免丢失修改）</li>
+<li>读已提交：只允许一个事务读取一个已提交的数据（避免丢失修改，避免脏读）</li>
+<li>可重复读：一个十五开始读取数据后，其他事务就不能再对该数据执行更新操作（避免丢失修改，避免脏读，避免不可重复读）</li>
+<li>可串行化：事务执行顺序可串行化（避免所有）</li>
+</ul>
+<h3 id="section-12-3-封锁">12.3 封锁</h3>
+<p>封锁：事务T对某个数据对象操作前先向系统申请加锁</p>
+<p>基本封锁类型：</p>
+<ul>
+<li>排他型锁（X锁）：写锁，只允许事务T读取修改A，不允许别的事务加锁。</li>
+<li>共享型锁（S锁）：读锁，允许事务T读取A不能修改A，允许别的事务加S锁但不能X锁。</li>
+</ul>
+<p>相容矩阵：只有S锁和S锁自己可相容，另：空跟别的都可相容</p>
+<h3 id="section-12-4-封锁协议">12.4 封锁协议</h3>
+<p>三级封锁协议：定义何时申请锁，持续时间，何时释放</p>
+<ul>
+<li>一级封锁协议：长写锁。事务T修改数据R前加X锁，事务结束后释放。（【没有丢失修改】不保证不脏读，不保证可重复读）</li>
+<li>二级封锁协议：长写锁+短读锁。在一级协议上，新增：事务T读数据R前加S锁，读完就可释放。（【不脏读】不保证可重复读）</li>
+<li>三级封锁协议：长写锁+长读锁。在一级协议上，新增：事务T读数据R前加S锁，事务结束才可释放。【可重复读】</li>
+</ul>
+<h3 id="section-12-5-活锁和死锁">12.5 活锁和死锁</h3>
+<p>活锁</p>
+<p>原因：多个事务请求同一个，但有可能先允许了后面的事务，导致前面的事务一直等待，饿死。</p>
+<p>解决方法：采取先来先服务的策略</p>
+<p>死锁</p>
+<p>原因：T1和T2各自封锁对方想要获得的资源，并同时请求自己想要获得的资源</p>
+<p>死锁的预防；</p>
+<ul>
+<li>一次封锁法：一次性将所有数据全部加锁</li>
+<li>顺序封锁法：预先规定封锁顺序，所有事务都按照这个顺序封锁。</li>
+</ul>
+<p>死锁的诊断与解除：</p>
+<ul>
+<li>超时法：超过规定时间就认为发生了死锁</li>
+<li>事务等待图法：有向图，节点为事务，边指向等待的事务，若出现回路，则存在死锁</li>
+</ul>
+<h3 id="section-12-6-并发调度的可串行性">12.6 并发调度的可串行性</h3>
+<p>调度不同，可能结果不同，存在一种正确调度。</p>
+<ul>
+<li>串行调度：（串行调度的并发执行必然是正确的）</li>
+<li>可串行化调度：这种调度方式产生的结果与某次串行调度产生的结果相同。（可串行化调度的并发执行是正确的）</li>
+<li>冲突可串行化调度：这种调度在保证冲突操作次序不变的情况下，通过交换两个事务不冲突操作的次序得到的另一个调度是串行的，则该事务是冲突可串行化的，也必然是可串行化的（充分条件：冲突可串行化→可串行化）</li>
+<li>冲突操作：不同事务对同一数据的读写/写写操作</li>
+<li>【不同事务的冲突操作】和【同一事务的两个操作】顺序不能互换</li>
+</ul>
+<p>做题：判断一个调度是否冲突可串行化调度？在规则允许的范围内尽可能交换事务中各语句的次序，使得事务能尽可能分离开来，变成串行的，如果能办到，就是冲突可串行化调度。</p>
+<p>【期末考试8分】例题：R3(B)R1(A)W3(B)R2(B)R2(A)W2(B)R1(B)W1(A)，该调度是冲突可串行化的调度吗？为什么？</p>
+<p>对原式中R1(A)依次与右边的邻居交换最终得到R3(B)W3(B)R2(B)R2(A)W2(B)R1(A)R1(B)W1(A)这是一个串行调度，故原调度是冲突可串行化调度。</p>
+<h3 id="section-12-7-两段锁协议">12.7 两段锁协议</h3>
+<p>为了保证调度可串行化，使用两段封锁（two-phase lock，2PL）来实现可串行化。</p>
+<p>遵守两段锁协议的一定是可串行化的。</p>
+<p>所有事务必须分两个阶段对数据项加锁和解锁（读写之前申请封锁，释放锁后，不再申请和获得封锁）</p>
+<ul>
+<li>扩展阶段：获得封锁</li>
+<li>收缩阶段：释放封锁</li>
+</ul>
+<p>★一次封锁法&lt;&gt;两段锁协议</p>
+<p>一次封锁法遵守两段锁协议，但两段锁协议不要求一次封锁，故两段锁协议仍然可能发生死锁</p>
+<h3 id="section-12-8-封锁的粒度">12.8 封锁的粒度</h3>
+<p>封锁粒度：封锁对象的大小（可以是逻辑单元：属性值，属性值集合，元组，关系，索引项，整个索引，整个数据库；物理单元：数据页，索引页；物理记录等）</p>
+<p>封锁粒度↑，并发度↓，系统开销↓</p>
+<p>多粒度封锁</p>
+<p>多粒度树（根节点表示整个数据库，往下层次依次关系，元组等）</p>
+<p>多粒度封锁协议：允许该树中的每个节点被独立加锁，加一个节点的锁时，其子树上的节点都加锁</p>
+<ul>
+<li>显式封锁：直接加到该节点的锁</li>
+<li>隐式封锁：由于其上级节点被加锁而被加锁</li>
+</ul>
+<p>意向锁：表明该节点的子树上的节点正在被加锁。对任意节点加锁时，其所有上层节点都要加意向锁。</p>
+<ul>
+<li>意向共享型锁（IS）：其子树上的节点想加S锁</li>
+<li>意向排他型锁（IX）：其子树上的节点想加X锁</li>
+<li>共享意向排他型锁（SIX锁）：先加S锁再加IX锁</li>
+<li>SIX例子：对某个表加SIX锁，读取整个表，但更新部分元组。</li>
+<li>锁的强度关系：X&gt;SIX&gt;S,IX&gt;IS</li>
+</ul>
+<p>具有意向锁的多粒度封锁方法，提高了系统并发度，减少了加锁和解锁开销。</p>
+<h1 id="section-期末考试复习">【期末考试复习】</h1>
+<p>【老师提供】数据库系统期末考试复习提纲（2023）</p>
+<p>第一章 绪论</p>
+<p>1.1 数据库的 4 个基本概念（数据、数据库、数据库管理系统和数据库系统）</p>
+<ul>
+<li>数据，是描述事物的符号记录。</li>
+<li>数据库（DB），是长期存储在计算机内、有组织、可共享的大量数据的集合。</li>
+<li>数据库管理系统（DBMS），位于用户与OS之间的数据管理软件。</li>
+<li>数据库系统（DBS），是由DB、DBMS及其应用开发工具、应用程序和DBA组成的存储、管理、处理和维护数据的系统。</li>
+</ul>
+<p>1.2 数据库系统的特点、数据库系统与文件系统的区别与联系</p>
+<ul>
+<li>特点：数据共享性高，冗余度低且易扩充，独立性高，整体数据的结构化。</li>
+<li>联系：文件系统和数据库系统都用于存储和管理数据</li>
+</ul>
+<p>1.3 数据模型及三要素</p>
+<ul>
+<li>数据模型：对现实世界数据特征的抽象</li>
+<li>三要素：数据结构，数据操作，完整性约束</li>
+<li>数据结构：描述数据库的组成对象以及对象之间的联系。</li>
+<li>数据操作：对数据库中各种对象的实例允许执行的操作的集合，包括操作及有关的操作规则。</li>
+<li>完整性约束：一组完整性规则。</li>
+</ul>
+<p>1.4 数据库系统的三级模式结构（外模式、模式、内模式）</p>
+<p>数据库的二级映像功能与数据独立性（逻辑独立性、物理独立性）</p>
+<p>第二章 关系数据库</p>
+<p>2.1 码、主属性、非主属性、外码</p>
+<p>2.2 关系代数 并、差、交、笛卡尔积、选择、投影、连接、除运算。</p>
+<p>2.3 关系代数查询及关系运算</p>
+<p>第三章 关系数据库标准语言 SQL</p>
+<p>3.1 SQL 的基本概念，基本表、视图。</p>
+<p>3.2 基本表及视图的定义、查询、更新</p>
+<p>3.3 数据查询: 常用的 SQL 语句，常用的查询、修改、删除、分组、排序等 SQL 语句</p>
+<p>3.4 能熟练使用聚集函数、通配符</p>
+<p>3.5 多表连接查询、复合条件连接查询、嵌套查询</p>
+<p>3.6 数据更新 插入数据、修改数据、删除数据</p>
+<p>第四章 数据库安全性</p>
+<p>4.1 数据库的安全性</p>
+<ul>
+<li>保护数据库，以防不合法使用所造成的数据泄露，篡改或破坏</li>
+</ul>
+<p>4.2 实现数据库安全性控制常用的方法和技术</p>
+<p>4.3 掌握用户、角色的创建及授权和收回权限</p>
+<p>第五章 数据库的完整性</p>
+<p>5.1 数据库的完整性</p>
+<ul>
+<li>数据库的正确性和相容性</li>
+</ul>
+<p>5.2 实体完整性、参照完整性、用户定义完整性</p>
+<p>第六章 关系数据理论</p>
+<p>6.1 对函数依赖、码、主属性、非主属性、外码等有深入的理解</p>
+<p>6.2 掌握关系模式的基本函数依赖、关系模式的候选码</p>
+<p>6.2 掌握规范化理论，能够判断给定关系模式的规范化程度</p>
+<p>6.3 掌握模式的分解,能够按要求对给定关系模式进行分解，修改为符合更高一级的范式</p>
+<p>第七章 数据库设计</p>
+<p>7.1 掌握数据库的一般设计过程及每个阶段的主要任务。</p>
+<ul>
+<li>需求分析：明确用户对数据库的需求</li>
+<li>概念结构设计：设计独立于具体DBMS的概念模型</li>
+<li>逻辑结构设计：根据概念模型转换得到具体的DBMS逻辑模型</li>
+<li>物理结构设计：设计存储结构和存储路径</li>
+<li>数据库实施：</li>
+<li>数据库运行和维护：</li>
+</ul>
+<p>7.2 根据语义设计系统的 E-R 图，并将 E-R 图转换为关系模式（写出关系名称和所有属性）</p>
+<p>7.3 对数据库设计方面有自己独到的理解</p>
+<ul>
+<li>【猜测】可扩展性：数据库模块化，数据库模块可变更的能力</li>
+</ul>
+<p>第九章 关系查询处理和查询优化</p>
+<p>9.1 理解关系数据库系统查询优化的主要规则及步骤</p>
+<ul>
+<li>记忆（主要规则）：选择怎么样？投影怎么样？选择和投影可以怎么样？选择和笛卡尔积可以怎么样？公共子表达式？连接算法？</li>
+<li>记忆（步骤）：画语法树，优化，存取路径，查询计划</li>
+</ul>
+<p>9.2 了解代数优化、物理优化</p>
+<ul>
+<li>代数优化：对关系代数表达式的优化，按照一定规则对关系代数表达式进行等价变换，改变操作的组合及次序，提高查询效率</li>
+<li>物理优化：对存取路径和底层操作算进行优化</li>
+</ul>
+<p>第十章 数据库恢复技术</p>
+<p>10.1 对事务的基本概念及事务的 ACID 特性有一定的理解和掌握</p>
+<p>【事务】</p>
+<p>10.2 理解数据库系统中故障的种类</p>
+<ul>
+<li>事务，介质，系统</li>
+</ul>
+<p>10.3 掌握数据库恢复技术（数据转储或数据备份、登记日志文件）</p>
+<p>10.4 掌握并能熟练使用具有检查点的恢复技术。</p>
+<ul>
+<li>【推测考大题】</li>
+</ul>
+<p>第十一章 并发控制</p>
+<p>11.1 并发控制及并发操作带来的数据不一致性</p>
+<ul>
+<li>丢失修改，脏读，不可重复读</li>
+</ul>
+<p>11.2 封锁技术及基本封锁类型（排他锁和共享锁）、三级封锁协议</p>
+<p>11.3 活锁和死锁，死锁的预防、诊断与解除</p>
+<p>11.4 可串行化调度及两段锁协议，判断一个并发调度是不是冲突可串行化调度。</p>
+<p>【两段锁协议】</p>
+<p>11.5 了解封锁粒度及多粒度封锁。</p>
+</div> </article> </div>  </div> </div> </main> <footer class="foot wrap"> <a href="/">
+Wolf’s void<span>.</span> </a> <small>© Wolf · 个人主页</small> <a href="#main" class="top" aria-label="回到页首">
+↑
+</a> </footer> <aside class="music-player" aria-label="网易云音乐播放器"> <iframe title="网易云音乐 · 旧站单曲播放器" width="200" height="86" src="https://music.163.com/outchain/player?type=2&id=2659987496&auto=0&height=66"></iframe> </aside> <canvas data-astro-transition-persist="cursor-dust" class="cursor-dust" aria-hidden="true"></canvas> <canvas data-astro-transition-persist="click-burst" class="click-burst" aria-hidden="true"></canvas> <script type="module">const T=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});function L(){const a=document.querySelector(".mast-time");if(!a)return;const i=new Date,o=[i.getFullYear(),i.getMonth()+1,i.getDate()].map(c=>String(c).padStart(2,"0")).join(".");a.textContent=`${o}　${T.format(i)}`,a.dateTime=i.toISOString()}setInterval(L,15e3);function W(){L();const a=new AbortController,i={signal:a.signal};document.addEventListener("astro:before-swap",()=>a.abort(),{once:!0}),document.querySelector(".all-projects")?.addEventListener("click",()=>document.querySelector(".project-dialog").showModal(),i)}document.addEventListener("astro:page-load",W);function b(a,i){const o=a.getContext("2d"),c=i.getContext("2d");if(!o||!c)return;const v=matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");let u=[],l=[],d,m,y,f;function M(){const n=Math.min(devicePixelRatio,2);for(const e of[o,c])e.canvas.width=Math.round(innerWidth*n),e.canvas.height=Math.round(innerHeight*n),e.setTransform(n,0,0,n,0,0);u=Array.from({length:99},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:Math.random()*2-1,vy:Math.random()*2-1}))}function w(n,e,t,s){const r=n.x-e.x,h=n.y-e.y,x=r*r+h*h;if(x>=t)return;if(e===d&&x>=t/2){const p=1-Math.pow(.97,s);n.x-=r*p,n.y-=h*p}const E=1-x/t;o.lineWidth=E/2,o.strokeStyle=`rgba(0,0,0,${Math.min(1,E+.2)})`,o.beginPath(),o.moveTo(n.x,n.y),o.lineTo(e.x,e.y),o.stroke()}function S(n){const e=Math.min((n-(y??n))/16.666666666666668,2);y=n,o.clearRect(0,0,innerWidth,innerHeight),u.forEach((t,s)=>{t.x+=t.vx*e,t.y+=t.vy*e,(t.x>innerWidth||t.x<0)&&(t.vx*=-1),(t.y>innerHeight||t.y<0)&&(t.vy*=-1),t.x=Math.max(0,Math.min(innerWidth,t.x)),t.y=Math.max(0,Math.min(innerHeight,t.y)),o.fillRect(t.x-.5,t.y-.5,1,1);for(let r=s+1;r<u.length;r++)w(t,u[r],6e3,e);d&&w(t,d,2e4,e)}),c.clearRect(0,0,innerWidth,innerHeight),l=l.filter(t=>t.y<innerHeight&&t.x>=0&&t.x<=innerWidth);for(const t of l)t.x+=t.vx*e,t.y+=t.vy*e,t.vy+=.3*e,c.fillStyle=t.color,c.beginPath(),c.arc(t.x,t.y,2,0,2*Math.PI),c.fill();m=requestAnimationFrame(S)}function g(){if(f?.abort(),cancelAnimationFrame(m),d=null,y=null,l=[],!v.matches||document.hidden){a.width=i.width=1;return}M(),f=new AbortController;const n={signal:f.signal,passive:!0};window.addEventListener("resize",M,n),window.addEventListener("pointermove",e=>{e.pointerType==="mouse"&&(d={x:e.clientX,y:e.clientY})},n),window.addEventListener("pointerout",e=>{e.relatedTarget||(d=null)},n),window.addEventListener("blur",()=>{d=null},n),window.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")for(let t=0;t<10;t++){const s=Math.PI+Math.random()*2-1,r=1+Math.random()*5,h="#"+Array.from({length:6},()=>(8+Math.floor(Math.random()*8)).toString(16)).join("");l.push({x:e.clientX,y:e.clientY,vx:Math.sin(s)*r,vy:Math.cos(s)*r,color:h})}},n),m=requestAnimationFrame(S)}v.addEventListener("change",g),document.addEventListener("visibilitychange",g),g()}b(document.querySelector(".cursor-dust"),document.querySelector(".click-burst"));</script> </body> </html> <script type="module">class g extends HTMLElement{connectedCallback(){const o=this.querySelector(".toc-links"),s=Array.from(o.querySelectorAll("a")),r=s.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));let c=-1,i=0;const p=()=>{i=0;const a=parseFloat(getComputedStyle(r[0]).scrollMarginTop)+2;let l=0,d=r.length;for(;l<d;){const u=Math.floor((l+d)/2);r[u].getBoundingClientRect().top<=a?l=u+1:d=u}const m=Math.max(0,l-1);if(m===c)return;s[c]?.removeAttribute("aria-current"),c=m;const h=s[m];h.setAttribute("aria-current","location");const e=h.getBoundingClientRect(),t=o.getBoundingClientRect();e.top<t.top?o.scrollTop+=e.top-t.top:e.bottom>t.bottom&&(o.scrollTop+=e.bottom-t.bottom),e.left<t.left?o.scrollLeft+=e.left-t.left:e.right>t.right&&(o.scrollLeft+=e.right-t.right)},n=()=>{i||(i=requestAnimationFrame(p))};window.addEventListener("scroll",n,{passive:!0}),window.addEventListener("resize",n);const f=new ResizeObserver(n);f.observe(this.parentElement),n(),this.cleanup=()=>{cancelAnimationFrame(i),f.disconnect(),window.removeEventListener("scroll",n),window.removeEventListener("resize",n)}}disconnectedCallback(){this.cleanup?.()}}customElements.define("article-outline",g);</script>
